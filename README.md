@@ -15,6 +15,9 @@ German. No tracking, no external request, one SQLite file.
   needs its 3 languages before it can be approved.
 - **Configuration**: the theme, the logo, the fonts, the menu, the contact
   details, the board and the page texts change in the staff area (`/admin`).
+- **Robots**: the contact form has a trap field, a minimum time, a limit of 2 web
+  addresses and a limit of 5 messages per hour for each visitor. The sign-in page
+  accepts 10 wrong passwords in 15 minutes.
 - **Editor**: [Quill](https://quilljs.com) (BSD-3-Clause), served by the site.
 
 ## Install
@@ -40,6 +43,9 @@ right to approve, and complete the draft pages.
 
 Without `FLASK_DEBUG=1`, the session cookie needs HTTPS, so you cannot sign in
 over plain HTTP.
+
+Behind a proxy such as nginx or Traefik, set `PROXY_COUNT=1` in `.env`. Without
+it, all visitors share one address, and the limits against robots block everyone.
 
 **Upgrade from Mead 0.1**: the database structure is new, and there is no
 automatic migration. Keep your old `blog.db`, and start with a new `DB_NAME`.

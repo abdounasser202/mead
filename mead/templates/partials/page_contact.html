@@ -3,6 +3,7 @@
         <h2>{{ _("Write to us") }}</h2>
         <form method="post" action="{{ url_for('main.send_message') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="form_token" value="{{ form_token }}">
             <div class="field">
                 <label for="name">{{ _("Name") }}</label>
                 <input id="name" name="name" maxlength="200" autocomplete="name" required value="{{ request.form.name }}">

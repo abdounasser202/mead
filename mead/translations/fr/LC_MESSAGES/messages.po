@@ -1,14 +1,14 @@
-# French translations for Mead.
+# French translations for PROJECT.
 # Copyright (C) 2027 ORGANIZATION
-# This file is distributed under the same license as the Mead project.
+# This file is distributed under the same license as the PROJECT project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Mead VERSION\n"
+"Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 18:22+0100\n"
+"POT-Creation-Date: 2027-01-01 18:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,6 +18,18 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: mead/antispam.py
+msgid "The form has expired. Send it again."
+msgstr "Le formulaire a expiré. Envoyez-le à nouveau."
+
+#: mead/antispam.py
+msgid "That was very fast. Wait a few seconds, then send it again."
+msgstr "C'était très rapide. Attendez quelques secondes, puis renvoyez le message."
+
+#: mead/antispam.py
+msgid "Your message has too many web addresses. Keep 2 or fewer."
+msgstr "Votre message contient trop d'adresses web. Gardez-en 2 au maximum."
 
 #: mead/models.py
 msgid "Press release"
@@ -204,6 +216,14 @@ msgstr "Le fichier est trop lourd"
 #: mead/templates/error.html
 msgid "Choose a file below 20 MB."
 msgstr "Choisissez un fichier de moins de 20 Mo."
+
+#: mead/templates/error.html
+msgid "Too many tries"
+msgstr "Trop d'essais"
+
+#: mead/templates/error.html
+msgid "Wait an hour, then try again."
+msgstr "Attendez une heure, puis réessayez."
 
 #: mead/templates/error.html
 msgid "The form has expired"

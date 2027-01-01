@@ -15,6 +15,13 @@ from flask_babel import gettext as _
 from flask_login import current_user, login_required, login_user, logout_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from mead.antispam import (
+    LOGIN_LIMIT,
+    MESSAGE_LIMIT,
+    form_token,
+    limiter,
+    spam_error,
+)
 from mead.i18n import get_settings
 from mead.models import (
     NEWS_KINDS,
@@ -105,7 +112,10 @@ def page_data(key):
             .all()
         }
     if key in (PageKey.ABOUT, PageKey.CONTACT):
-        return {"board": BoardMember.query.order_by(BoardMember.position).all()}
+        return {
+            "board": BoardMember.query.order_by(BoardMember.position).all(),
+            "form_token": form_token(),
+        }
     return {}
 
 
@@ -174,6 +184,7 @@ def category(slug):
 
 
 @main.route("/contact", methods=["POST"])
+@limiter.limit(MESSAGE_LIMIT, deduct_when=lambda response: response.status_code == 302)
 def send_message():
     publication = Publication.query.filter_by(key=PageKey.CONTACT.value).first_or_404()
     if not publication.live:
@@ -182,8 +193,13 @@ def send_message():
     email = request.form.get("email", "").strip()
     message = request.form.get("message", "").strip()
     is_valid = 0 < len(name) <= 200 and "@" in email[:200] and 0 < len(message) <= 5000
-    if not is_valid:
-        flash(_("Enter your name, a valid email address and a message."), "error")
+    error = (
+        spam_error(request.form.get("form_token", ""), message)
+        if is_valid
+        else _("Enter your name, a valid email address and a message.")
+    )
+    if error:
+        flash(error, "error")
         return render_publication(publication, publication.live), 400
     # People do not see this field. Only a spam robot fills it in.
     if not request.form.get("website"):
@@ -226,6 +242,11 @@ def is_local_path(target):
 
 
 @main.route("/login", methods=["GET", "POST"])
+@limiter.limit(
+    LOGIN_LIMIT,
+    methods=["POST"],
+    deduct_when=lambda response: response.status_code != 302,
+)
 def login():
     if request.method == "POST":
         user = User.query.filter_by(username=request.form.get("username")).first()

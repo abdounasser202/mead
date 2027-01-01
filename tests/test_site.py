@@ -1,11 +1,15 @@
 import io
+import re
+import time
 import zipfile
 from datetime import datetime, timedelta
+from unittest.mock import patch
 
 import pytest
 from PIL import Image
 
 from mead import create_app
+from mead.antispam import form_token, spam_error
 from mead.models import ContactMessage, Publication, Settings, User, db, local_now
 from mead.publications import clean_html, next_number
 from mead.theme import color_errors
@@ -356,19 +360,72 @@ def test_a_blocked_account_loses_access(app, sign_in):
     assert writer.get("/admin").status_code == 302
 
 
-def test_contact_form(app, sign_in):
+@pytest.fixture
+def contact_page(app, sign_in):
+    """Publish the contact page."""
     with app.app_context():
         id = Publication.query.filter_by(key="contact").one().id
     sign_in("writer").post(f"/admin/publications/{id}/submit")
     approve(sign_in("approver"), app, id)
+
+
+def message(app, seconds_ago=60, **fields):
+    """Return the contact form as a visitor sends it some time after the page."""
+    shown_at = time.time() - seconds_ago
+    with app.app_context(), patch("itsdangerous.timed.time.time", lambda: shown_at):
+        token = form_token()
+    data = {"name": "Eve", "email": "eve@example.org", "message": "Bonjour"}
+    return data | {"form_token": token} | fields
+
+
+def test_contact_form(app, contact_page):
     visitor = app.test_client()
-    message = {"name": "Eve", "email": "eve@example.org", "message": "Bonjour"}
-    visitor.post("/contact", data=message)
-    visitor.post("/contact", data=message | {"website": "spam"})
-    bad = visitor.post("/contact", data=message | {"email": "eve"})
+    visitor.post("/contact", data=message(app))
+    visitor.post("/contact", data=message(app, website="spam"))
+    bad = visitor.post("/contact", data=message(app, email="eve"))
     assert bad.status_code == 400 and "Bonjour" in bad.text
     with app.app_context():
         assert ContactMessage.query.count() == 1
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"seconds_ago": 0},
+        {"form_token": ""},
+        {"form_token": "forged"},
+        {"message": "http://a.ru https://b.ru www.c.ru"},
+    ],
+)
+def test_a_robot_message_is_refused(app, contact_page, fields):
+    response = app.test_client().post("/contact", data=message(app, **fields))
+    assert response.status_code == 400
+    with app.app_context():
+        assert ContactMessage.query.count() == 0
+
+
+def test_the_contact_page_gives_a_valid_token(app, contact_page):
+    page = app.test_client().get("/page/contact").text
+    token = re.search(r'name="form_token" value="([^"]+)"', page)[1]
+    with app.test_request_context(headers={"Accept-Language": "en"}):
+        assert "very fast" in spam_error(token, "Hello")
+
+
+def test_one_visitor_cannot_flood_the_contact_form(app, contact_page):
+    def send(address):
+        return app.test_client().post(
+            "/contact", data=message(app), environ_base={"REMOTE_ADDR": address}
+        )
+
+    assert [send("10.0.0.1").status_code for _ in range(6)] == [302] * 5 + [429]
+    assert send("10.0.0.2").status_code == 302
+
+
+def test_wrong_passwords_are_limited(app, sign_in):
+    visitor = app.test_client()
+    wrong = {"username": "admin", "password": "wrong"}
+    codes = [visitor.post("/login", data=wrong).status_code for _ in range(11)]
+    assert codes == [200] * 10 + [429]
 
 
 def test_first_setup(tmp_path):

@@ -12,3 +12,6 @@ class Config:
     # Production runs on HTTPS. Debug mode runs on plain HTTP.
     SESSION_COOKIE_SECURE = os.environ.get("FLASK_DEBUG", "0") in ("", "0", "false")
     SESSION_COOKIE_SAMESITE = "Lax"
+    RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")
+    # Behind a proxy, every visitor has the proxy's address without this.
+    PROXY_COUNT = int(os.environ.get("PROXY_COUNT", "0"))

@@ -2,7 +2,9 @@ from flask import Flask, render_template, request
 from flask_babel import Babel, get_locale
 from flask_login import LoginManager
 from flask_wtf.csrf import CSRFError, CSRFProtect
+from werkzeug.middleware.proxy_fix import ProxyFix
 
+from mead.antispam import limiter
 from mead.cli import backup_command, init_db_command
 from mead.i18n import get_settings, remember_language, select_language, translate
 from mead.models import (
@@ -39,7 +41,12 @@ def create_app(config=None, instance_path=None):
     app.config.from_object("mead.config.Config")
     app.config.update(config or {})
 
+    proxies = app.config["PROXY_COUNT"]
+    if proxies:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=proxies, x_proto=proxies)
+
     db.init_app(app)
+    limiter.init_app(app)
     CSRFProtect(app)
     Babel(app, locale_selector=select_language)
 
@@ -99,6 +106,7 @@ def create_app(config=None, instance_path=None):
     @app.errorhandler(403)
     @app.errorhandler(404)
     @app.errorhandler(413)
+    @app.errorhandler(429)
     def show_error(error):
         return render_template("error.html", code=error.code), error.code
 
