@@ -76,8 +76,8 @@ class Settings(db.Model):
     favicon = db.Column(db.String(80))
     color_text = db.Column(db.String(7), nullable=False, default="#16191c")
     color_background = db.Column(db.String(7), nullable=False, default="#ffffff")
-    color_primary = db.Column(db.String(7), nullable=False, default="#25613a")
-    color_secondary = db.Column(db.String(7), nullable=False, default="#f2c430")
+    color_primary = db.Column(db.String(7), nullable=False, default="#1f5a8a")
+    color_secondary = db.Column(db.String(7), nullable=False, default="#e0a526")
     heading_font = db.Column(db.String(10), nullable=False, default="sans")
     heading_font_file = db.Column(db.String(80))
     body_font = db.Column(db.String(10), nullable=False, default="sans")
@@ -92,6 +92,9 @@ class Settings(db.Model):
     membership_email = db.Column(db.String(200), nullable=False, default="")
     privacy_email = db.Column(db.String(200), nullable=False, default="")
     phone = db.Column(db.String(50), nullable=False, default="")
+    message_retention_days = db.Column(
+        db.Integer, nullable=False, default=180, server_default="180"
+    )
     address = db.Column(db.Text, nullable=False, default="")
     representatives = db.Column(db.Text, nullable=False, default="")
     register_court = db.Column(db.String(200), nullable=False, default="")

@@ -48,11 +48,35 @@ over plain HTTP.
 Behind a proxy such as nginx or Traefik, set `PROXY_COUNT=1` in `.env`. Without
 it, all visitors share one address, and the limits against robots block everyone.
 
-**Update**: after each update, run `uv run flask init-db` again. It adds the new
-tables and keeps your data.
+**Update**: after each update, run `uv run flask init-db` again. It writes a
+backup to `instance/backups`, then updates the structure and keeps your data.
 
 **Upgrade from Mead 0.1**: the database structure is new, and there is no
 automatic migration. Keep your old `blog.db`, and start with a new `DB_NAME`.
+
+## Use Mead in your own project
+
+Keep the identity and the data of an association outside this repository.
+Install a fixed version, and give the site its own data folder:
+
+```
+pip install "mead @ https://github.com/abdounasser202/mead/archive/refs/tags/v1.0.0.tar.gz"
+```
+
+```python
+from mead import create_app
+
+app = create_app(instance_path="/data")
+```
+
+`/health` answers when the site and its database work.
+
+## Data protection
+
+- No request goes to another company. A content security policy enforces it.
+- The database holds no IP address. Uploaded photos lose their metadata.
+- `uv run flask purge-messages` deletes the old contact messages. Run it every
+  day. The Settings page holds the storage period (180 days by default).
 
 ## Back up
 
@@ -70,6 +94,9 @@ into the `instance` folder.
 uv pip install pytest ruff
 uv run pytest
 ```
+
+After you change `mead/models.py`, run `uv run flask db migrate -m "what changed"`
+and read the new file in `mead/migrations/versions`. Never edit a published one.
 
 To change a translation, edit `mead/translations/<language>/LC_MESSAGES/messages.po`,
 then run `pybabel compile -d mead/translations`. After you add a text, run:

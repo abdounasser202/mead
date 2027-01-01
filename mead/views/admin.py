@@ -128,6 +128,9 @@ def _save_settings(site, form):
             setattr(site, field, page.id if page else None)
         if form.get("default_language") in LANGUAGES:
             site.default_language = form["default_language"]
+    days = form.get("message_retention_days", site.message_retention_days, type=int)
+    if 1 <= days <= 3650:
+        site.message_retention_days = days
     if not site.name:
         errors.append(_("Add the name of the association."))
     if site.iban and not is_valid_iban(site.iban):

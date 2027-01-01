@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from unittest.mock import patch
 
 import pytest
+from flask_migrate import check, upgrade
 from PIL import Image
 
 from mead import create_app
@@ -476,7 +477,8 @@ def test_first_setup(tmp_path):
     client = app.test_client()
     with app.app_context():
         db.create_all()
-    assert client.get("/", follow_redirects=True).status_code == 200
+    assert client.get("/login").location == "/setup"
+    assert client.get("/setup").status_code == 200
     data = {
         "name": "KGSA",
         "default_language": "fr",
@@ -502,6 +504,66 @@ def test_backup(app, sign_in, tmp_path):
     names = zipfile.ZipFile(result.output.strip()).namelist()
     assert "test.db" in names
     assert any(name.startswith("uploads/") for name in names)
+
+
+def test_an_update_keeps_the_data(tmp_path):
+    """Start from the first structure with data, as a live site does."""
+    app = create_app(
+        {
+            "SECRET_KEY": "test",
+            "SQLALCHEMY_DATABASE_URI": f"sqlite:///{tmp_path / 'live.db'}",
+        },
+        instance_path=str(tmp_path),
+    )
+    with app.app_context():
+        upgrade(revision="0001")
+        with db.engine.begin() as connection:
+            columns = [
+                column["name"]
+                for column in db.inspect(connection).get_columns("settings")
+            ]
+            defaults = {
+                column.name: column.default.arg
+                for column in Settings.__table__.columns
+                if column.default and not callable(column.default.arg)
+            }
+            values = defaults | {
+                "name": "Live",
+                "description": "{}",
+                "social_links": "{}",
+                "updated_at": "2027-01-01 00:00:00",
+            }
+            values = {name: values[name] for name in values if name in columns}
+            connection.execute(
+                db.text(
+                    f"INSERT INTO settings ({', '.join(values)}) "
+                    f"VALUES ({', '.join(':' + name for name in values)})"
+                ),
+                values,
+            )
+            # A site that `db.create_all()` made has no version yet.
+            connection.execute(db.text("DROP TABLE alembic_version"))
+    runner = app.test_cli_runner()
+    assert runner.invoke(args=["init-db"]).exit_code == 0
+    assert "up to date" in runner.invoke(args=["init-db"]).output
+    assert len(list((tmp_path / "backups").glob("*.zip"))) == 1
+    with app.app_context():
+        settings = Settings.query.one()
+        assert (settings.name, settings.message_retention_days) == ("Live", 180)
+        check()  # the migrations describe the models exactly
+
+
+def test_old_messages_are_deleted(app):
+    with app.app_context():
+        for name, days in (("old", 181), ("recent", 179)):
+            sent_at = local_now() - timedelta(days=days)
+            db.session.add(
+                ContactMessage(name=name, email="", message="", created_at=sent_at)
+            )
+        db.session.commit()
+    app.test_cli_runner().invoke(args=["purge-messages"])
+    with app.app_context():
+        assert ContactMessage.query.one().name == "recent"
 
 
 def test_clean_html_removes_scripts():

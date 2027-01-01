@@ -6,15 +6,14 @@ in `mead/static/site.css`.
 ## Colours
 
 The staff chooses the colours on the Theme page. `/theme.css` serves them.
-The defaults come from the KGSA logo.
 
 | Variable | Default | Used for |
 |---|---|---|
 | `--ink` | `#16191c` | text |
 | `--paper` | `#ffffff` | background |
-| `--accent` | `#25613a` | main action, links, current menu item |
+| `--accent` | `#1f5a8a` | main action, links, current menu item |
 | `--accent-hover` | 85% of the accent, mixed with black | main action on hover |
-| `--secondary` | `#f2c430` | the line above the header, the bar of a quote |
+| `--secondary` | `#e0a526` | the line above the header, the bar of a quote |
 
 `mead/theme.py` refuses a text or an accent below a contrast of 4.5:1.
 

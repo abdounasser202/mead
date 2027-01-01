@@ -1,1 +1,1 @@
-include HISTORY.rst README.rst LICENSE AUTHORS 
+include LICENSE README.md requirements.txt

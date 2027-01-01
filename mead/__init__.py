@@ -1,11 +1,17 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, render_template, request, url_for
 from flask_babel import Babel, get_locale
 from flask_login import LoginManager
+from flask_migrate import Migrate
 from flask_wtf.csrf import CSRFError, CSRFProtect
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from mead.antispam import TRAP_FIELDS, Reason, count_blocked, limiter
-from mead.cli import backup_command, init_db_command
+from mead.cli import (
+    MIGRATIONS_FOLDER,
+    backup_command,
+    init_db_command,
+    purge_messages_command,
+)
 from mead.i18n import get_settings, remember_language, select_language, translate
 from mead.models import (
     KIND_LABELS,
@@ -24,6 +30,11 @@ from mead.views.admin import admin
 from mead.views.main import main, publication_url
 from mead.views.publications import publications
 from mead.views.setup import setup
+
+CONTENT_POLICY = (
+    "default-src 'self'; img-src 'self' data:; object-src 'none'; "
+    "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+)
 
 
 def site_pages():
@@ -47,6 +58,8 @@ def create_app(config=None, instance_path=None):
 
     db.init_app(app)
     limiter.init_app(app)
+    # SQLite cannot alter a column, so Alembic copies the table (batch mode).
+    Migrate(app, db, directory=MIGRATIONS_FOLDER, render_as_batch=True)
     CSRFProtect(app)
     Babel(app, locale_selector=select_language)
 
@@ -77,11 +90,13 @@ def create_app(config=None, instance_path=None):
     def inject_site():
         """Give every page the settings, the menus and the language."""
         pages = site_pages()
+        privacy_pages = [page for page in pages if page.key == PageKey.PRIVACY]
         both = MenuLocation.BOTH
         return {
             "settings": get_settings(),
             "language": str(get_locale()),
             "current_year": local_now().year,
+            "privacy_page": next(iter(privacy_pages), None),
             "header_pages": [
                 page
                 for page in pages
@@ -101,6 +116,24 @@ def create_app(config=None, instance_path=None):
         """Stop a shared cache from giving one language to every visitor."""
         if request.endpoint != "static":
             response.vary.add("Accept-Language")
+        return response
+
+    @app.before_request
+    def require_setup():
+        """Send every page to the setup form until the site exists."""
+        open_endpoints = ("setup.setup_site", "static", "main.health")
+        if request.endpoint not in open_endpoints and get_settings() is None:
+            return redirect(url_for("setup.setup_site"))
+        return None
+
+    @app.after_request
+    def add_security_headers(response):
+        """Allow files of this site only, so no visitor data reaches a third party."""
+        response.headers.setdefault("Content-Security-Policy", CONTENT_POLICY)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if request.is_secure:
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         return response
 
     @app.errorhandler(CSRFError)
@@ -123,5 +156,6 @@ def create_app(config=None, instance_path=None):
 
     app.cli.add_command(init_db_command)
     app.cli.add_command(backup_command)
+    app.cli.add_command(purge_messages_command)
 
     return app

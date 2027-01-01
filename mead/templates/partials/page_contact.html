@@ -17,7 +17,9 @@
                 <textarea id="message" name="message" rows="6" maxlength="5000" required>{{ request.form.message }}</textarea>
             </div>
             {% include "partials/trap.html" %}
-            <p class="meta">{{ _("We use these details only to reply to you.") }}</p>
+            <p class="meta">{{ _("We use these details only to reply to you.") }}
+                {{ _("We delete them after %(days)s days.", days=settings.message_retention_days) }}
+                {% if privacy_page %}<a href="{{ publication_url(privacy_page) }}">{{ privacy_page.live.title|translate }}</a>{% endif %}</p>
             <button class="btn-accent">{{ _("Send message") }}</button>
         </form>
     </section>

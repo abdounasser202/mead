@@ -223,13 +223,19 @@ def media(filename):
         max_age=31536000,
         download_name=request.args.get("name"),
     )
-    response.headers["X-Content-Type-Options"] = "nosniff"
     if filename.endswith(".svg"):
         # An SVG can hold a script, and a visitor can open the file directly.
         response.headers["Content-Security-Policy"] = (
             "sandbox; default-src 'none'; style-src 'unsafe-inline'"
         )
     return response
+
+
+@main.route("/health")
+def health():
+    """Tell the container host that the site and its database answer."""
+    db.session.execute(db.text("SELECT 1"))
+    return {"status": "ok"}
 
 
 @main.route("/theme.css")

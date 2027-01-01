@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 18:33+0100\n"
+"POT-Creation-Date: 2027-01-01 18:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -699,6 +699,10 @@ msgstr "Adresse e-mail pour les demandes d'adhésion"
 msgid "Email address for data protection"
 msgstr "Adresse e-mail pour la protection des données"
 
+#: mead/templates/admin/settings.html
+msgid "Delete contact messages after (days)"
+msgstr "Supprimer les messages de contact après (jours)"
+
 #: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
 msgid "Phone"
 msgstr "Téléphone"
@@ -1145,6 +1149,11 @@ msgid "We use these details only to reply to you."
 msgstr "Nous utilisons ces informations seulement pour vous répondre."
 
 #: mead/templates/partials/page_contact.html
+#, python-format
+msgid "We delete them after %(days)s days."
+msgstr "Nous les supprimons après %(days)s jours."
+
+#: mead/templates/partials/page_contact.html
 msgid "Send message"
 msgstr "Envoyer le message"
 
@@ -1207,6 +1216,11 @@ msgstr "Demande d'adhésion"
 #: mead/templates/partials/page_membership.html
 msgid "Ask for membership by email"
 msgstr "Demander l'adhésion par e-mail"
+
+#: mead/templates/partials/page_privacy.html
+#, python-format
+msgid "We delete the messages of the contact form after %(days)s days."
+msgstr "Nous supprimons les messages du formulaire de contact après %(days)s jours."
 
 #: mead/templates/partials/page_privacy.html
 msgid "Data protection contact"

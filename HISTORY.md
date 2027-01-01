@@ -8,3 +8,9 @@
 
 - mead is being taken over by abdounasser202 (https://github.com/not-kennethreitz/team/issues/21#issuecomment-512518385)
 
+## 2027-01-01 (v1.0.0)
+
+- Mead is a CMS for associations: approval by a second person, 3 languages,
+  numbered publications, events, documents, theme, menu and protection against
+  robots.
+- The database has migrations. A database from Mead 0.1 is not compatible.

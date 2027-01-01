@@ -1,5 +1,6 @@
 {% set privacy_email = settings.privacy_email or settings.email %}
 <section>
+    <p>{{ _("We delete the messages of the contact form after %(days)s days.", days=settings.message_retention_days) }}</p>
     <h2>{{ _("Data protection contact") }}</h2>
     <p class="lines">{{ settings.name }}
 {{ settings.address }}</p>

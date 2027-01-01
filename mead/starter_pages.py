@@ -61,19 +61,19 @@ STARTER_PAGES = (
     }),
     (PageKey.PRIVACY, FOOTER, {
         "fr": ("Protection des données",
-               ("<h2>Formulaire de contact</h2><p>Nous enregistrons votre nom, votre adresse e-mail et votre message pour vous répondre. Pour bloquer les robots, le serveur garde votre adresse IP en mémoire pendant une journée au plus. [Indiquez la durée de conservation et la base légale.]</p>"
+               ("<h2>Formulaire de contact</h2><p>Nous enregistrons votre nom, votre adresse e-mail et votre message pour vous répondre. Pour bloquer les robots, le serveur garde votre adresse IP en mémoire pendant une journée au plus. [Indiquez la base légale.]</p>"
                "<h2>Cookies</h2><p>Le site utilise un seul cookie, nécessaire à son fonctionnement : il protège le formulaire et garde la langue que vous choisissez. Il n'y a aucun cookie publicitaire ni de mesure d'audience.</p>"
                "<h2>Statistiques</h2><p>Le site compte le nombre de vues de chaque page. Ce compteur ne contient aucune donnée personnelle.</p>"
                "<h2>Hébergement</h2><p>[Nommez l'hébergeur, son pays, et la durée de conservation de ses journaux.]</p>"
                "<h2>Vos droits</h2><p>Vous pouvez demander l'accès à vos données, leur correction ou leur suppression. Vous pouvez aussi saisir une autorité de protection des données.</p>")),
         "en": ("Privacy policy",
-               ("<h2>Contact form</h2><p>We store your name, your email address and your message to reply to you. To block robots, the server keeps your IP address in memory for one day at most. [State the storage period and the legal basis.]</p>"
+               ("<h2>Contact form</h2><p>We store your name, your email address and your message to reply to you. To block robots, the server keeps your IP address in memory for one day at most. [State the legal basis.]</p>"
                "<h2>Cookies</h2><p>The site uses one cookie that it needs to work: it protects the form and keeps the language that you choose. There is no advertising or analytics cookie.</p>"
                "<h2>Statistics</h2><p>The site counts the views of each page. This counter holds no personal data.</p>"
                "<h2>Hosting</h2><p>[Name the hosting company, its country, and how long it keeps its logs.]</p>"
                "<h2>Your rights</h2><p>You can ask to see, correct or delete your data. You can also complain to a data protection authority.</p>")),
         "de": ("Datenschutzerklärung",
-               ("<h2>Kontaktformular</h2><p>Wir speichern Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihnen zu antworten. Um Bots abzuwehren, hält der Server Ihre IP-Adresse höchstens einen Tag im Arbeitsspeicher. [Nennen Sie die Speicherdauer und die Rechtsgrundlage.]</p>"
+               ("<h2>Kontaktformular</h2><p>Wir speichern Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihnen zu antworten. Um Bots abzuwehren, hält der Server Ihre IP-Adresse höchstens einen Tag im Arbeitsspeicher. [Nennen Sie die Rechtsgrundlage.]</p>"
                "<h2>Cookies</h2><p>Die Website verwendet ein einziges, technisch notwendiges Cookie: Es schützt das Formular und merkt sich die von Ihnen gewählte Sprache. Es gibt keine Werbe- oder Analyse-Cookies.</p>"
                "<h2>Statistik</h2><p>Die Website zählt die Aufrufe jeder Seite. Dieser Zähler enthält keine personenbezogenen Daten.</p>"
                "<h2>Hosting</h2><p>[Nennen Sie den Hosting-Anbieter, sein Land und die Speicherdauer der Server-Logs.]</p>"
