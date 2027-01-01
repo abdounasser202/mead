@@ -29,15 +29,13 @@
             <dt>{{ _("Place") }}</dt><dd>{{ revision.location }}</dd>
         </dl>
         {% endif %}
+        <p class="post-actions">{{ parts.pdf_link(publication, revision, "btn btn-accent") }}</p>
     </header>
 
     {% if revision.images %}{{ parts.figure(revision.images[0], lazy=false) }}{% endif %}
 
     <div class="prose">{{ revision.content|translate|safe }}</div>
 
-    {% if revision.attachment %}
-    <p><a class="btn btn-accent" href="{{ url_for('main.media', filename=revision.attachment, name=revision.attachment_name) }}">{{ _("Download the PDF") }}</a></p>
-    {% endif %}
     {% if revision.external_url %}
     <p><a href="{{ revision.external_url }}" rel="noopener">{{ _("More information") }}</a></p>
     {% endif %}

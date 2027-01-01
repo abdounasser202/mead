@@ -153,6 +153,9 @@ address { font-style: normal; }
 /* The error is the one semantic colour outside the theme. */
 .notice-error { box-shadow: inset 3px 0 0 #b42318; }
 
+
+.post-actions { margin-top: var(--space-4); }
+
 /* ---------- Staff area ---------- */
 
 fieldset { min-width: 0; padding: var(--space-4); }

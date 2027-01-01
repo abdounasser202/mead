@@ -62,8 +62,12 @@
 
     {% if publication.kind == Kind.DOCUMENT %}
     <fieldset>
-        <legend>{{ _("PDF file") }}</legend>
-        {% if revision.attachment %}<p>{{ revision.attachment_name }}</p>{% endif %}
+        <legend>{{ _("PDF file (optional)") }}</legend>
+        <p class="meta">{{ _("Without a file, the site makes the PDF from your text, with the logo and the DIN 5008 format.") }}</p>
+        {% if revision.attachment %}
+        <p>{{ revision.attachment_name }}</p>
+        {{ ui.checkbox("attachment_delete", _("Delete the current file")) }}
+        {% endif %}
         {{ ui.field("attachment", _("Replace the file") if revision.attachment else _("Add a file"), type="file", accept="application/pdf") }}
     </fieldset>
     {% endif %}

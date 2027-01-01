@@ -14,3 +14,9 @@
   numbered publications, events, documents, theme, menu and protection against
   robots.
 - The database has migrations. A database from Mead 0.1 is not compatible.
+
+## 2027-01-01 (v1.1.0)
+
+- Each publication downloads as a PDF with the logo and the DIN 5008 layout.
+- A document no longer needs an uploaded file.
+- The page of the documents is in the top menu of a new site.

@@ -11,4 +11,5 @@ python-slugify>=8.0.1
 pillow>=10.1.0
 tzdata>=2024.1
 feedgen>=1.0.0
+fpdf2>=2.8.0
 python-dotenv==1.2.2

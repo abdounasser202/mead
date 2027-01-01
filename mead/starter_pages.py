@@ -44,7 +44,7 @@ STARTER_PAGES = (
         "en": ("Donate", "<p>[Explain how you use donations, and if the association can issue a tax receipt.]</p>"),
         "de": ("Spenden", "<p>[Erklären Sie, wofür Spenden verwendet werden und ob der Verein eine Spendenquittung ausstellen kann.]</p>"),
     }),
-    (PageKey.DOCUMENTS, FOOTER, {
+    (PageKey.DOCUMENTS, BOTH, {
         "fr": ("Documents", "<p>Les documents officiels de l'association, à télécharger.</p>"),
         "en": ("Downloads", "<p>The official documents of the association, to download.</p>"),
         "de": ("Downloads", "<p>Die offiziellen Dokumente des Vereins zum Herunterladen.</p>"),

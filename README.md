@@ -15,6 +15,8 @@ German. No tracking, no external request, one SQLite file.
   needs its 3 languages before it can be approved.
 - **Configuration**: the theme, the logo, the fonts, the menu, the contact
   details, the board and the page texts change in the staff area (`/admin`).
+- **PDF**: each publication downloads as a PDF in the 3 languages, with the logo
+  and the layout of DIN 5008, form B. A document can also be an uploaded PDF file.
 - **Robots**: both public forms have trap fields and a limit for each visitor
   (3 messages per hour and 20 per day, 10 wrong passwords in 15 minutes). The
   contact form also checks the time, the web addresses and the email address.
@@ -60,7 +62,7 @@ Keep the identity and the data of an association outside this repository.
 Install a fixed version, and give the site its own data folder:
 
 ```
-pip install "mead @ https://github.com/abdounasser202/mead/archive/refs/tags/v1.0.0.tar.gz"
+pip install "mead @ https://github.com/abdounasser202/mead/archive/refs/tags/v1.1.0.tar.gz"
 ```
 
 ```python

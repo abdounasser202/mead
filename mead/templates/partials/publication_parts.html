@@ -23,6 +23,17 @@
 </figure>
 {% endmacro %}
 
+{% macro pdf_link(publication, revision, style="") %}
+{% if revision.attachment %}
+{% set address = url_for("main.media", filename=revision.attachment, name=revision.attachment_name) %}
+{% elif is_preview %}
+{% set address = url_for("publications.pdf", id=publication.id, lang=language) %}
+{% else %}
+{% set address = url_for("main.post_pdf", slug=publication.slug, lang=language) %}
+{% endif %}
+<a class="{{ style }}" href="{{ address }}" download aria-label="{{ _('Download the PDF') }}: {{ revision.title|translate }}">{{ _("Download the PDF") }}</a>
+{% endmacro %}
+
 {% macro card(publication) %}
 {% set revision = publication.live %}
 <article class="card publication-card">
@@ -40,6 +51,7 @@
     <p class="event-facts">{{ event_time(revision) }}<br>{{ revision.location }}</p>
     {% endif %}
     <p>{{ revision.content|translate|plain_text|truncate(160) }}</p>
+    <p class="meta">{{ pdf_link(publication, revision) }}</p>
 </article>
 {% endmacro %}
 

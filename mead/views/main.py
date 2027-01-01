@@ -1,3 +1,4 @@
+from io import BytesIO
 from urllib.parse import urlsplit
 
 from flask import (
@@ -8,11 +9,14 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_file,
     send_from_directory,
     url_for,
 )
+from flask_babel import get_locale
 from flask_babel import gettext as _
 from flask_login import current_user, login_required, login_user, logout_user
+from slugify import slugify
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from mead.antispam import (
@@ -25,7 +29,8 @@ from mead.antispam import (
     is_trapped,
     limiter,
 )
-from mead.i18n import get_settings
+from mead.i18n import get_settings, translate
+from mead.letter import letter_for
 from mead.models import (
     NEWS_KINDS,
     BoardMember,
@@ -163,12 +168,34 @@ def page(slug):
     return show_live(publication)
 
 
+def find_post(slug):
+    return Publication.query.filter(
+        Publication.slug == slug, Publication.kind != Kind.PAGE.value
+    ).first()
+
+
 @main.route("/post/<slug>")
 def post(slug):
-    return show_live(
-        Publication.query.filter(
-            Publication.slug == slug, Publication.kind != Kind.PAGE.value
-        ).first()
+    return show_live(find_post(slug))
+
+
+@main.route("/post/<slug>/pdf")
+def post_pdf(slug):
+    publication = find_post(slug)
+    if not publication or not publication.live:
+        abort(404)
+    return send_letter(publication, publication.live)
+
+
+def send_letter(publication, revision):
+    """Send the PDF on the letterhead, with a name such as 20270115-03-title-de.pdf."""
+    title = slugify(translate(revision.title), max_length=60)
+    parts = (publication.number, title, str(get_locale()))
+    return send_file(
+        BytesIO(letter_for(publication, revision)),
+        mimetype="application/pdf",
+        download_name=f"{'-'.join(filter(None, parts))}.pdf",
+        max_age=0,
     )
 
 

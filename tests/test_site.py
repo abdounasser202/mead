@@ -566,6 +566,46 @@ def test_old_messages_are_deleted(app):
         assert ContactMessage.query.one().name == "recent"
 
 
+def test_a_publication_has_a_pdf_in_each_language(app, sign_in):
+    writer = sign_in("writer")
+    id = write(writer, title="Avis", new_image=(photo(), "a.jpg"))
+    assert writer.get(f"/admin/publications/{id}/pdf").data.startswith(b"%PDF")
+    with app.app_context():
+        slug = publication(app, id).slug
+        image = publication(app, id).working.images[0].id
+        settings = Settings.query.one()
+        settings.address, settings.iban = "Weg 1\n39104 Ort", "DE89370400440532013000"
+        db.session.commit()
+    visitor = app.test_client()
+    assert visitor.get(f"/post/{slug}/pdf").status_code == 404
+    assert visitor.get(f"/admin/publications/{id}/pdf").status_code == 302
+
+    rights = {f"image_{image}_alt_{code}": "Fête" for code in LANGUAGES}
+    rights |= {f"image_{image}_credit": "Anna", f"image_{image}_consent": "on"}
+    rich = "<h2>A</h2><ol><li>b</li></ol><blockquote>„Ŋɔ“ – €</blockquote>"
+    rights |= {f"content_{code}": rich for code in LANGUAGES}
+    writer.post(
+        f"/admin/publications/{id}/edit", data=texts("Avis", submit="") | rights
+    )
+    approve(sign_in("approver"), app, id)
+    for code in LANGUAGES:
+        response = visitor.get(f"/post/{slug}/pdf?lang={code}")
+        assert response.data.startswith(b"%PDF")
+        assert f"-01-avis-{code}-{code}.pdf" in response.headers["Content-Disposition"]
+    assert f"/post/{slug}/pdf?lang=de" in visitor.get(f"/post/{slug}?lang=de").text
+
+
+def test_the_pdf_survives_a_logo_it_cannot_draw(app, sign_in, tmp_path):
+    with app.app_context():
+        Settings.query.one().logo = "broken.svg"
+        db.session.commit()
+    (tmp_path / "uploads").mkdir(exist_ok=True)
+    (tmp_path / "uploads" / "broken.svg").write_text("<svg")
+    writer = sign_in("writer")
+    id = write(writer, "document")
+    assert writer.get(f"/admin/publications/{id}/pdf").data.startswith(b"%PDF")
+
+
 def test_clean_html_removes_scripts():
     html = clean_html(
         '<p onclick="x()">a<script>x()</script></p>'

@@ -5,7 +5,8 @@
         <li class="card">
             <p class="meta">{{ parts.number(document) }} · {{ document.live.approved_at|dateformat("long") }}</p>
             <h2 class="list-title"><a href="{{ publication_url(document) }}">{{ document.live.title|translate }}</a></h2>
-            <p><a href="{{ url_for('main.media', filename=document.live.attachment, name=document.live.attachment_name) }}">{{ _("Download the PDF") }}</a></p>
+            <p>{{ document.live.content|translate|plain_text|truncate(160) }}</p>
+            <p>{{ parts.pdf_link(document, document.live, "btn btn-accent") }}</p>
         </li>
         {% endfor %}
     </ul>

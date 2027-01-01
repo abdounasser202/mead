@@ -5,7 +5,7 @@ from flask_login import current_user
 from mead import publications as workflow
 from mead.models import Category, Kind, Publication, Revision, Tag, db
 from mead.views.access import requires
-from mead.views.main import render_publication
+from mead.views.main import render_publication, send_letter
 
 publications = Blueprint("publications", __name__, url_prefix="/admin/publications")
 
@@ -67,6 +67,13 @@ def preview(id):
     publication = db.get_or_404(Publication, id)
     revision = publication.working or publication.live
     return render_publication(publication, revision, is_preview=True)
+
+
+@publications.route("/<int:id>/pdf")
+@requires("can_write", "can_approve")
+def pdf(id):
+    publication = db.get_or_404(Publication, id)
+    return send_letter(publication, publication.working or publication.live)
 
 
 @publications.route("/<int:id>/edit", methods=["GET", "POST"])

@@ -158,6 +158,9 @@ def save_working(publication, form, files, user):
             revision.attachment_name = attachment.filename[-200:]
         except UploadError as error:
             errors.append(str(error))
+    elif "attachment_delete" in form:
+        unused_files.append(revision.attachment)
+        revision.attachment = revision.attachment_name = None
 
     revision.is_submitted = False
     revision.version = (revision.version or 0) + 1
@@ -195,8 +198,6 @@ def missing_items(revision):
             missing.append(_("The event ends before it starts. Correct the end time."))
         if not revision.location:
             missing.append(_("Add the place of the event."))
-    if revision.publication.kind == Kind.DOCUMENT and not revision.attachment:
-        missing.append(_("Add the PDF file."))
     for position, image in enumerate(revision.images, start=1):
         if not all(image.alt.get(language) for language in LANGUAGES):
             missing.append(

@@ -42,6 +42,9 @@
         {% endif %}
         {% endif %}
         <a class="btn btn-outline" href="{{ url_for('publications.preview', id=publication.id) }}">{{ _("Preview") }}</a>
+        {% if publication.kind != Kind.PAGE %}
+        <a class="btn btn-outline" href="{{ url_for('publications.pdf', id=publication.id, lang=language) }}" download>PDF</a>
+        {% endif %}
         {% if publication.live %}
         <a class="btn btn-outline" href="{{ publication_url(publication) }}">{{ _("View online") }}</a>
         {% if current_user.can_approve %}

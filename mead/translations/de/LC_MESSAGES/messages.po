@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 18:37+0100\n"
+"POT-Creation-Date: 2027-01-01 19:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -71,6 +71,38 @@ msgstr "Verwenden Sie Ihre übliche E-Mail-Adresse, damit wir antworten können.
 msgid "This email address does not work. Check the spelling."
 msgstr "Diese E-Mail-Adresse funktioniert nicht. Prüfen Sie die Schreibweise."
 
+#: mead/letter.py
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Seite %(number)s von %(total)s"
+
+#: mead/letter.py mead/templates/admin/macros.html
+msgid "Number"
+msgstr "Nummer"
+
+#: mead/letter.py mead/templates/admin/macros.html
+msgid "Draft"
+msgstr "Entwurf"
+
+#: mead/letter.py mead/templates/admin/publications/detail.html
+#: mead/templates/post.html
+msgid "Date"
+msgstr "Datum"
+
+#: mead/letter.py
+msgid "Email"
+msgstr "E-Mail"
+
+#: mead/letter.py mead/templates/admin/settings.html
+#: mead/templates/partials/page_imprint.html
+msgid "Phone"
+msgstr "Telefon"
+
+#: mead/letter.py mead/templates/admin/publications/detail.html
+#: mead/templates/admin/publications/form.html mead/templates/post.html
+msgid "Place"
+msgstr "Ort"
+
 #: mead/models.py
 msgid "Press release"
 msgstr "Mitteilung"
@@ -120,10 +152,6 @@ msgstr "Die Veranstaltung endet vor ihrem Beginn. Korrigieren Sie das Ende."
 #: mead/publications.py
 msgid "Add the place of the event."
 msgstr "Ergänzen Sie den Ort der Veranstaltung."
-
-#: mead/publications.py
-msgid "Add the PDF file."
-msgstr "Fügen Sie die PDF-Datei hinzu."
 
 #: mead/publications.py
 #, python-format
@@ -299,19 +327,6 @@ msgstr "Fotos"
 #, python-format
 msgid "Updated on %(date)s"
 msgstr "Aktualisiert am %(date)s"
-
-#: mead/templates/admin/publications/detail.html mead/templates/post.html
-msgid "Date"
-msgstr "Datum"
-
-#: mead/templates/admin/publications/detail.html
-#: mead/templates/admin/publications/form.html mead/templates/post.html
-msgid "Place"
-msgstr "Ort"
-
-#: mead/templates/partials/page_documents.html mead/templates/post.html
-msgid "Download the PDF"
-msgstr "PDF herunterladen"
 
 #: mead/templates/setup.html
 msgid "Set up your site"
@@ -543,10 +558,6 @@ msgstr "Zu korrigieren"
 msgid "Offline"
 msgstr "Offline"
 
-#: mead/templates/admin/macros.html
-msgid "Draft"
-msgstr "Entwurf"
-
 #: mead/templates/admin/macros.html mead/templates/admin/publications/form.html
 msgid "Title"
 msgstr "Titel"
@@ -555,10 +566,6 @@ msgstr "Titel"
 #: mead/templates/admin/publications/index.html
 msgid "Type"
 msgstr "Art"
-
-#: mead/templates/admin/macros.html
-msgid "Number"
-msgstr "Nummer"
 
 #: mead/templates/admin/macros.html mead/templates/admin/menu.html
 #: mead/templates/admin/users.html
@@ -703,10 +710,6 @@ msgstr "E-Mail-Adresse für den Datenschutz"
 msgid "Delete contact messages after (days)"
 msgstr "Kontaktnachrichten löschen nach (Tagen)"
 
-#: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
-msgid "Phone"
-msgstr "Telefon"
-
 #: mead/templates/admin/settings.html
 msgid "Postal address"
 msgstr "Postanschrift"
@@ -772,7 +775,7 @@ msgstr "Hinzufügen"
 msgid "Delete %(name)s? The publications stay online."
 msgstr "%(name)s löschen? Die Veröffentlichungen bleiben online."
 
-#: mead/templates/admin/theme.html
+#: mead/templates/admin/publications/form.html mead/templates/admin/theme.html
 msgid "Delete the current file"
 msgstr "Aktuelle Datei löschen"
 
@@ -1049,8 +1052,12 @@ msgid "End (optional)"
 msgstr "Ende (optional)"
 
 #: mead/templates/admin/publications/form.html
-msgid "PDF file"
-msgstr "PDF-Datei"
+msgid "PDF file (optional)"
+msgstr "PDF-Datei (optional)"
+
+#: mead/templates/admin/publications/form.html
+msgid "Without a file, the site makes the PDF from your text, with the logo and the DIN 5008 format."
+msgstr "Ohne Datei erstellt die Website das PDF aus Ihrem Text, mit Logo und im Format nach DIN 5008."
 
 #: mead/templates/admin/publications/form.html
 msgid "Replace the file"
@@ -1233,6 +1240,10 @@ msgstr "Vorschau. Die Öffentlichkeit sieht diese Fassung nicht."
 #: mead/templates/partials/publication_parts.html
 msgid "Image generated with AI"
 msgstr "KI-generiertes Bild"
+
+#: mead/templates/partials/publication_parts.html
+msgid "Download the PDF"
+msgstr "PDF herunterladen"
 
 #: mead/views/admin.py
 msgid "Settings saved."
