@@ -55,6 +55,7 @@ def detail(id):
         "admin/publications/detail.html",
         publication=publication,
         revision=publication.working or publication.live,
+        reviewers=workflow.possible_reviewers(publication.working),
         missing=workflow.missing_items(publication.working)
         if publication.working
         else [],

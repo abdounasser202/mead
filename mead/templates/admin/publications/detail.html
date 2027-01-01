@@ -20,6 +20,20 @@
     {% if publication.working and publication.live %}
     <p class="notice">{{ _("The public still sees the previous version. The text below replaces it after approval.") }}</p>
     {% endif %}
+    {% if revision.is_submitted %}
+    <div class="notice">
+        {% if can_review(revision, current_user) %}
+        <p>{{ _("This text waits for your decision.") }} <a href="#decision">{{ _("Read it, then approve it or send it back") }}</a></p>
+        {% elif reviewers %}
+        <p>{{ _("Waiting for the approval of: %(names)s", names=reviewers|map(attribute="username")|join(", ")) }}</p>
+        {% else %}
+        <p>{{ _("Nobody can approve this text. An administrator must give the right to approve to another person.") }}</p>
+        {% endif %}
+        {% if current_user.id in (revision.submitted_by_id, revision.updated_by_id) %}
+        <p>{{ _("You wrote or sent this text. Another person must approve it.") }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
     {% if revision.review_note %}
     <div class="notice"><strong>{{ _("To correct") }}</strong><p class="lines">{{ revision.review_note }}</p></div>
     {% endif %}
@@ -84,10 +98,9 @@
     </div>
     {% endif %}
 
-    {% if revision.is_submitted and current_user.can_approve %}
-    <section>
+    {% if can_review(revision, current_user) %}
+    <section id="decision">
         <h2>{{ _("Your decision") }}</h2>
-        {% if can_review(revision, current_user) %}
         <div class="split">
             <form method="post" action="{{ url_for('publications.approve', id=publication.id) }}" class="card">
                 {{ ui.csrf() }}
@@ -105,9 +118,6 @@
                 <button class="btn-outline">{{ _("Send back") }}</button>
             </form>
         </div>
-        {% else %}
-        <p>{{ _("You wrote or sent this text. Another person must approve it.") }}</p>
-        {% endif %}
     </section>
     {% endif %}
 </div>

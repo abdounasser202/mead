@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 19:09+0100\n"
+"POT-Creation-Date: 2027-01-01 19:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -906,6 +906,27 @@ msgid "The public still sees the previous version. The text below replaces it af
 msgstr "Le public voit encore la version précédente. Le texte ci-dessous la remplace après approbation."
 
 #: mead/templates/admin/publications/detail.html
+msgid "This text waits for your decision."
+msgstr "Ce texte attend votre décision."
+
+#: mead/templates/admin/publications/detail.html
+msgid "Read it, then approve it or send it back"
+msgstr "Lisez-le, puis approuvez-le ou renvoyez-le"
+
+#: mead/templates/admin/publications/detail.html
+#, python-format
+msgid "Waiting for the approval of: %(names)s"
+msgstr "En attente de l'approbation de : %(names)s"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Nobody can approve this text. An administrator must give the right to approve to another person."
+msgstr "Personne ne peut approuver ce texte. Un administrateur doit donner le droit d'approuver à une autre personne."
+
+#: mead/templates/admin/publications/detail.html
+msgid "You wrote or sent this text. Another person must approve it."
+msgstr "Vous avez écrit ou envoyé ce texte. Une autre personne doit l'approuver."
+
+#: mead/templates/admin/publications/detail.html
 msgid "Before you ask for approval"
 msgstr "Avant de demander l'approbation"
 
@@ -970,10 +991,6 @@ msgstr "Que doit changer l'auteur ?"
 #: mead/templates/admin/publications/detail.html
 msgid "Send back"
 msgstr "Renvoyer"
-
-#: mead/templates/admin/publications/detail.html
-msgid "You wrote or sent this text. Another person must approve it."
-msgstr "Vous avez écrit ou envoyé ce texte. Une autre personne doit l'approuver."
 
 #: mead/templates/admin/publications/form.html
 msgid "What the image shows"

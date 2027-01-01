@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 19:09+0100\n"
+"POT-Creation-Date: 2027-01-01 19:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -906,6 +906,27 @@ msgid "The public still sees the previous version. The text below replaces it af
 msgstr "Die Öffentlichkeit sieht noch die vorherige Fassung. Der Text unten ersetzt sie nach der Freigabe."
 
 #: mead/templates/admin/publications/detail.html
+msgid "This text waits for your decision."
+msgstr "Dieser Text wartet auf Ihre Entscheidung."
+
+#: mead/templates/admin/publications/detail.html
+msgid "Read it, then approve it or send it back"
+msgstr "Lesen Sie ihn und geben Sie ihn dann frei oder senden Sie ihn zurück"
+
+#: mead/templates/admin/publications/detail.html
+#, python-format
+msgid "Waiting for the approval of: %(names)s"
+msgstr "Wartet auf die Freigabe durch: %(names)s"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Nobody can approve this text. An administrator must give the right to approve to another person."
+msgstr "Niemand kann diesen Text freigeben. Ein Administrator muss einer anderen Person das Recht zur Freigabe geben."
+
+#: mead/templates/admin/publications/detail.html
+msgid "You wrote or sent this text. Another person must approve it."
+msgstr "Sie haben diesen Text geschrieben oder gesendet. Eine andere Person muss ihn freigeben."
+
+#: mead/templates/admin/publications/detail.html
 msgid "Before you ask for approval"
 msgstr "Bevor Sie die Freigabe anfragen"
 
@@ -970,10 +991,6 @@ msgstr "Was muss geändert werden?"
 #: mead/templates/admin/publications/detail.html
 msgid "Send back"
 msgstr "Zurücksenden"
-
-#: mead/templates/admin/publications/detail.html
-msgid "You wrote or sent this text. Another person must approve it."
-msgstr "Sie haben diesen Text geschrieben oder gesendet. Eine andere Person muss ihn freigeben."
 
 #: mead/templates/admin/publications/form.html
 msgid "What the image shows"

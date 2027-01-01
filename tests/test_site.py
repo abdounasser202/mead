@@ -103,6 +103,19 @@ def test_nobody_approves_their_own_text(app, sign_in):
         assert publication(app, id).live is None
 
 
+def test_a_waiting_text_names_who_can_approve(app, sign_in):
+    secretary = sign_in("secretary")
+    url = f"/admin/publications/{write(secretary)}?lang=en"
+    page = secretary.get(url).text
+    assert "Waiting for the approval of: approver" in page
+    assert "Approve and publish" not in page
+    assert "Approve and publish" in sign_in("approver").get(url).text
+    with app.app_context():
+        User.query.filter_by(username="approver").one().is_active = False
+        db.session.commit()
+    assert "Nobody can approve this text" in secretary.get(url).text
+
+
 def test_an_administrator_without_the_right_cannot_write_or_approve(app, sign_in):
     id = write(sign_in("writer"))
     admin = sign_in("admin")

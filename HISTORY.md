@@ -28,3 +28,7 @@
 ## 2027-01-01 (v1.1.2)
 
 - An administrator can change the rights of an account without a new password.
+
+## 2027-01-01 (v1.1.3)
+
+- A text that waits for approval shows who can approve it.

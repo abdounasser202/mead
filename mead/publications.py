@@ -17,6 +17,7 @@ from mead.models import (
     Revision,
     RevisionImage,
     Tag,
+    User,
     db,
     local_now,
 )
@@ -239,6 +240,12 @@ def can_review(revision, user):
         and user.can_approve
         and user.id not in (revision.submitted_by_id, revision.updated_by_id)
     )
+
+
+def possible_reviewers(revision):
+    """Return the active people who may approve this text."""
+    people = User.query.filter_by(is_active=True).order_by(User.username)
+    return [person for person in people if can_review(revision, person)]
 
 
 def _check_review(publication, user, version):
