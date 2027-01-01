@@ -1,90 +1,87 @@
-docs/_build
-
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
+
+# Packages and builds
 build/
-develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
+*.egg
+*.egg-info/
+.installed.cfg
+develop-eggs/
 lib/
 lib64/
 parts/
 sdist/
 var/
 wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+*.whl
 MANIFEST
+docs/_build
 
-# Virtual Environment
-.env
+# Virtual environments
 .venv
+.venv.uv/
+.uv/
 env/
 venv/
 ENV/
-.uv/
-.venv.uv/
+.Python
 
-# Flask
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Site data: database, uploaded files, backups
 instance/
+backups/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Flask and translations
 .webassets-cache
 flask_session/
+messages.pot
 
-# IDEs and Editors
+# Tests and linters
+.cache
+.coverage
+.coverage.*
+.hypothesis/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+*.cover
+coverage.xml
+htmlcov/
+nosetests.xml
+
+# Logs
+*.log
+log/
+logs/
+
+# Editors, agents and private notes
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
+.claude/
+.pi/
+.tasks/
 
-# OS
+# Operating systems
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-logs/
-log/
-
-# Database
-*.db
-*.sqlite3
-*.sqlite
-
-# Coverage and testing
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-.pytest_cache/
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-.env
