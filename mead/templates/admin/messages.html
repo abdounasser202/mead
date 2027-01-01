@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Messages") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("Messages") }}</h1>
+<div class="stack">
+    {% for message in messages %}
+    <article class="card">
+        <p class="meta">{{ message.created_at|datetimeformat("medium") }}</p>
+        <h2>{{ message.name }}</h2>
+        <p><a href="mailto:{{ message.email }}">{{ message.email }}</a></p>
+        <p class="lines">{{ message.message }}</p>
+        {{ ui.post_button(url_for("admin.delete_message", id=message.id), _("Delete"), confirm=_("Delete this message? You cannot undo this.")) }}
+    </article>
+    {% else %}
+    <p>{{ _("No message yet. The messages of the contact form appear here.") }}</p>
+    {% endfor %}
+</div>
+{% endblock %}

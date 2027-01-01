@@ -1,51 +1,113 @@
-from flask import Flask
+from flask import Flask, render_template, request
+from flask_babel import Babel, get_locale
 from flask_login import LoginManager
-from markdown2 import markdown
+from flask_wtf.csrf import CSRFError, CSRFProtect
 
-from mead.models import db, User, Settings
-from mead.views.main import main
+from mead.cli import backup_command, init_db_command
+from mead.i18n import get_settings, remember_language, select_language, translate
+from mead.models import (
+    KIND_LABELS,
+    LANGUAGES,
+    Kind,
+    MenuLocation,
+    PageKey,
+    Publication,
+    Revision,
+    User,
+    db,
+    local_now,
+)
+from mead.publications import can_review, plain_text
 from mead.views.admin import admin
-from mead.views.blog import blog
+from mead.views.main import main, publication_url
+from mead.views.publications import publications
 from mead.views.setup import setup
-from mead.cli import init_db_command
 
 
-def create_app():
-    app = Flask(__name__)
+def site_pages():
+    """Return the live pages in menu order."""
+    return (
+        Publication.query.join(Revision)
+        .filter(Publication.kind == Kind.PAGE.value, Revision.is_live)
+        .order_by(Publication.menu_position, Publication.id)
+        .all()
+    )
+
+
+def create_app(config=None, instance_path=None):
+    app = Flask(__name__, instance_path=instance_path)
     app.config.from_object("mead.config.Config")
+    app.config.update(config or {})
 
     db.init_app(app)
+    CSRFProtect(app)
+    Babel(app, locale_selector=select_language)
 
     login_manager = LoginManager()
     login_manager.init_app(app)
     login_manager.login_view = "main.login"
+    login_manager.login_message = None
 
     @login_manager.user_loader
     def load_user(user_id):
-        return User.query.get(int(user_id))
-    
-    # Markdown filter
-    @app.template_filter("markdown")
-    def markdown_filter(text):
-        if not text:
-            return ""
-        extras = ["fenced-code-blocks", "tables", "break-on-newline"]
-        return markdown(text, extras=extras)
-    
-    # Make settings available in any page
+        user = db.session.get(User, int(user_id))
+        return user if user and user.is_active else None
+
+    app.jinja_env.filters["translate"] = translate
+    app.jinja_env.filters["plain_text"] = plain_text
+    app.jinja_env.globals.update(
+        KIND_LABELS=KIND_LABELS,
+        LANGUAGES=LANGUAGES,
+        Kind=Kind,
+        MenuLocation=MenuLocation,
+        PageKey=PageKey,
+        can_review=can_review,
+        publication_url=publication_url,
+    )
+
     @app.context_processor
-    def inject_settings():
-        settings = Settings.query.first()
-        return {"settings": settings}
+    def inject_site():
+        """Give every page the settings, the menus and the language."""
+        pages = site_pages()
+        both = MenuLocation.BOTH
+        return {
+            "settings": get_settings(),
+            "language": str(get_locale()),
+            "current_year": local_now().year,
+            "header_pages": [
+                page
+                for page in pages
+                if page.menu_location in (MenuLocation.HEADER, both)
+            ],
+            "footer_pages": [
+                page
+                for page in pages
+                if page.menu_location in (MenuLocation.FOOTER, both)
+            ],
+        }
+
+    app.before_request(remember_language)
+
+    @app.after_request
+    def vary_on_language(response):
+        """Stop a shared cache from giving one language to every visitor."""
+        if request.endpoint != "static":
+            response.vary.add("Accept-Language")
+        return response
+
+    @app.errorhandler(CSRFError)
+    @app.errorhandler(403)
+    @app.errorhandler(404)
+    @app.errorhandler(413)
+    def show_error(error):
+        return render_template("error.html", code=error.code), error.code
 
     app.register_blueprint(main)
     app.register_blueprint(admin)
-    app.register_blueprint(blog)
+    app.register_blueprint(publications)
     app.register_blueprint(setup)
 
     app.cli.add_command(init_db_command)
+    app.cli.add_command(backup_command)
 
     return app
-
-
-app = create_app()

@@ -1,0 +1,14 @@
+{% if board %}
+<section>
+    <h2>{{ _("The board") }}</h2>
+    <div class="grid">
+        {% for member in board %}
+        <div class="card member">
+            {% if member.photo %}<img src="{{ url_for('main.media', filename=member.photo) }}" alt="" width="96" height="96" loading="lazy">{% endif %}
+            <h3>{{ member.name }}</h3>
+            <p>{{ member.role|translate }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

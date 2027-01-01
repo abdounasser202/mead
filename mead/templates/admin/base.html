@@ -1,0 +1,62 @@
+{% from "admin/macros.html" import post_button with context %}
+<!DOCTYPE html>
+<html lang="{{ language }}" class="density-app">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% block title %}{% endblock %} – {{ settings.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('main.theme', v=settings.updated_at.timestamp()|int) }}">
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+
+<body>
+    <a class="skip-link" href="#content">{{ _("Skip to content") }}</a>
+    <header class="site-header">
+        <div class="container site-header-row">
+            <a class="site-name" href="{{ url_for('admin.dashboard') }}">{{ settings.name }}</a>
+            <div class="actions">
+                <nav class="languages" aria-label="{{ _('Language') }}">
+                    {% for code, name in LANGUAGES.items() %}
+                    <a href="?lang={{ code }}" lang="{{ code }}" aria-label="{{ name }}" {% if code == language %}aria-current="true"{% endif %}>{{ code|upper }}</a>
+                    {% endfor %}
+                </nav>
+                <a href="{{ url_for('main.home') }}">{{ _("View the site") }}</a>
+                <a href="{{ url_for('main.account') }}">{{ current_user.username }}</a>
+                {{ post_button(url_for("main.logout"), _("Sign out")) }}
+            </div>
+        </div>
+        <nav class="container site-menu" aria-label="{{ _('Staff menu') }}">
+            {% macro item(endpoint, label) %}
+            <a href="{{ url_for(endpoint, **kwargs) }}" {% if request.path.startswith(url_for(endpoint, **kwargs)) and endpoint != "admin.dashboard" or request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% endmacro %}
+            {{ item("admin.dashboard", _("Dashboard")) }}
+            {% if current_user.can_write or current_user.can_approve %}
+            {{ item("publications.index", _("Publications")) }}
+            {% endif %}
+            {% if current_user.can_write %}
+            {{ item("admin.terms", _("Categories"), taxonomy="categories") }}
+            {{ item("admin.terms", _("Tags"), taxonomy="tags") }}
+            {% endif %}
+            {% if current_user.is_admin %}
+            {{ item("admin.messages", _("Messages")) }}
+            {{ item("admin.board", _("The board")) }}
+            {{ item("admin.menu", _("Menu")) }}
+            {{ item("admin.theme", _("Theme")) }}
+            {{ item("admin.settings", _("Settings")) }}
+            {{ item("admin.users", _("Accounts")) }}
+            {% endif %}
+        </nav>
+    </header>
+    <main id="content" class="container site-main">
+        {% include "partials/messages.html" %}
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='confirm.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

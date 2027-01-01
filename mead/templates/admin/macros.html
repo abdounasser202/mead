@@ -1,0 +1,76 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro post_button(action, label, style="btn-outline", confirm=none) %}
+<form method="post" action="{{ action }}" {% if confirm %}data-confirm="{{ confirm }}"{% endif %}>
+    {{ csrf() }}
+    <button class="{{ style }}">{{ label }}</button>
+</form>
+{% endmacro %}
+
+{% macro field(name, label, value="", type="text", hint=none) %}
+<div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value if value is not none else '' }}" {{ kwargs|xmlattr }}
+           {% if hint %}aria-describedby="{{ name }}-hint"{% endif %}>
+    {% if hint %}<p class="meta" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro area(name, label, value="", hint=none, rows=3) %}
+<div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}" {% if hint %}aria-describedby="{{ name }}-hint"{% endif %}>{{ value or "" }}</textarea>
+    {% if hint %}<p class="meta" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro translated_fields(name, label, values, area_rows=none) %}
+<div class="translated">
+    {% for code, language_name in LANGUAGES.items() %}
+    {% set text = label ~ " (" ~ language_name ~ ")" %}
+    {% if area_rows %}{{ area(name ~ "_" ~ code, text, (values or {}).get(code, ""), rows=area_rows) }}
+    {% else %}{{ field(name ~ "_" ~ code, text, (values or {}).get(code, ""), lang=code) }}{% endif %}
+    {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro checkbox(name, label, checked=false) %}
+<label><input type="checkbox" name="{{ name }}" {% if checked %}checked{% endif %}> {{ label }}</label>
+{% endmacro %}
+
+{% macro status(publication) %}
+{% set working = publication.working %}
+{% if publication.live %}<span class="badge badge-live">{{ _("Online") }}</span>{% endif %}
+{% if working and working.is_submitted %}<span class="badge badge-waiting">{{ _("Waiting for approval") }}</span>
+{% elif working and working.review_note %}<span class="badge badge-waiting">{{ _("To correct") }}</span>
+{% elif working and publication.number and not publication.live %}<span class="badge">{{ _("Offline") }}</span>
+{% elif working %}<span class="badge">{{ _("Draft") }}</span>{% endif %}
+{% endmacro %}
+
+{% macro publication_table(publications) %}
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">{{ _("Title") }}</th>
+                <th scope="col">{{ _("Type") }}</th>
+                <th scope="col">{{ _("Number") }}</th>
+                <th scope="col">{{ _("Status") }}</th>
+                <th scope="col">{{ _("Views") }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for publication in publications %}
+            {% set revision = publication.working or publication.live %}
+            <tr>
+                <td><a href="{{ url_for('publications.detail', id=publication.id) }}">{{ revision.title|translate or _("No title") }}</a></td>
+                <td>{{ publication.kind_label }}</td>
+                <td>{{ publication.number or "–" }}</td>
+                <td>{{ status(publication) }}</td>
+                <td>{{ publication.view_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endmacro %}

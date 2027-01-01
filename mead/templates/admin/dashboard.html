@@ -1,93 +1,35 @@
-{% extends "base.html" %}
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}{{ _("Dashboard") }}{% endblock %}
 
 {% block content %}
-<style>
-    .dashboard-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 2rem;
-        margin: 2rem 0;
-    }
-
-    .dashboard-card {
-        padding: 1.5rem;
-        border: 1px solid var(--border);
-        border-radius: 4px;
-    }
-
-    .dashboard-card h2 {
-        margin-top: 0;
-        margin-bottom: 1rem;
-    }
-
-    .stat {
-        font-size: 2rem;
-        font-weight: bold;
-        margin: 1rem 0;
-    }
-
-    .action-links {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .action-links a {
-        text-decoration: none;
-    }
-</style>
-
-<h1>Dashboard</h1>
-
-<div class="dashboard-grid">
-
-    <div class="dashboard-card">
-        <h2>Posts</h2>
-        <div class="stat">{{ posts|length }}</div>
-        <div class="action-links">
-            <a href="{{url_for('blog.new_post')}}">New post</a>
-            <a href="{{url_for('blog.list_posts')}}">Manage posts</a>
-            <a href="{{url_for('blog.list_pages')}}">Static pages</a>
-        </div>
-    </div>
-
-    <div class="dashboard-card">
-        <h2>Categories</h2>
-        <div class="stat">{{ categories|length }}</div>
-        <div class="action-links">
-            <a href="{{url_for('blog.new_category')}}">New category</a>
-            <a href="{{url_for('blog.list_categories')}}">All categories</a>
-        </div>
-    </div>
-
-    <div class="dashboard-card">
-        <h2>Tags</h2>
-        <div class="stat">{{ tags|length }}</div>
-        <div class="action-links">
-            <a href="{{url_for('blog.new_tag')}}">New tag</a>
-            <a href="{{url_for('blog.list_tags')}}">All tags</a>
-        </div>
-    </div>
-
-    <div class="dashboard-card">
-        <h2>Analytics</h2>
-        <div class="stat">{{ total_views }}</div>
-        <div class="action-links">
-            <a href="">View analytics</a>
-            <a href="">Top posts</a>
-            <a href="">Traffic sources</a>
-        </div>
-    </div>
-
-    <div class="dashboard-card">
-        <h2>Settings</h2>
-        <div class="action-links">
-            <a href="">Blog settings</a>
-        </div>
-    </div>
-
-    
+<h1>{{ _("Dashboard") }}</h1>
+<div class="stack-lg">
+    {% if current_user.can_write %}
+    <section>
+        <h2>{{ _("Write") }}</h2>
+        {% include "partials/new_publication.html" %}
+    </section>
+    {% endif %}
+    {% if current_user.can_write or current_user.can_approve %}
+    <section>
+        <h2>{{ _("Waiting for approval") }}</h2>
+        {% if waiting %}{{ ui.publication_table(waiting) }}{% else %}<p>{{ _("Nothing waits for approval.") }}</p>{% endif %}
+    </section>
+    <section>
+        <h2>{{ _("Drafts") }}</h2>
+        {% if drafts %}{{ ui.publication_table(drafts) }}{% else %}<p>{{ _("There is no draft.") }}</p>{% endif %}
+    </section>
+    {% endif %}
+    <section>
+        <h2>{{ _("Figures") }}</h2>
+        <dl class="facts">
+            <dt>{{ _("Page views") }}</dt><dd>{{ total_views }}</dd>
+            {% if current_user.is_admin %}
+            <dt>{{ _("Messages") }}</dt><dd><a href="{{ url_for('admin.messages') }}">{{ message_count }}</a></dd>
+            {% endif %}
+        </dl>
+    </section>
 </div>
 {% endblock %}

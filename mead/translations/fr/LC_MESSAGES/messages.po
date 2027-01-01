@@ -1,0 +1,1238 @@
+# French translations for Mead.
+# Copyright (C) 2027 ORGANIZATION
+# This file is distributed under the same license as the Mead project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Mead VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2027-01-01 18:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: mead/models.py
+msgid "Press release"
+msgstr "Communiqué"
+
+#: mead/models.py
+msgid "Article"
+msgstr "Article"
+
+#: mead/models.py
+msgid "News brief"
+msgstr "Brève"
+
+#: mead/models.py
+msgid "Event"
+msgstr "Événement"
+
+#: mead/models.py
+msgid "Document"
+msgstr "Document"
+
+#: mead/models.py mead/templates/admin/menu.html
+msgid "Page"
+msgstr "Page"
+
+#: mead/publications.py
+#, python-format
+msgid "Add the title in %(language)s."
+msgstr "Ajoutez le titre en %(language)s."
+
+#: mead/publications.py
+#, python-format
+msgid "Add the text in %(language)s."
+msgstr "Ajoutez le texte en %(language)s."
+
+#: mead/publications.py mead/views/admin.py
+msgid "Start the web address with https://."
+msgstr "Commencez l'adresse web par https://."
+
+#: mead/publications.py
+msgid "Add the date and the start time of the event."
+msgstr "Ajoutez la date et l'heure de début de l'événement."
+
+#: mead/publications.py
+msgid "The event ends before it starts. Correct the end time."
+msgstr "L'événement finit avant son début. Corrigez l'heure de fin."
+
+#: mead/publications.py
+msgid "Add the place of the event."
+msgstr "Ajoutez le lieu de l'événement."
+
+#: mead/publications.py
+msgid "Add the PDF file."
+msgstr "Ajoutez le fichier PDF."
+
+#: mead/publications.py
+#, python-format
+msgid "Describe image %(number)s in the 3 languages."
+msgstr "Décrivez l'image %(number)s dans les 3 langues."
+
+#: mead/publications.py
+#, python-format
+msgid "Add the author and the licence of image %(number)s."
+msgstr "Ajoutez l'auteur et la licence de l'image %(number)s."
+
+#: mead/publications.py
+#, python-format
+msgid "Confirm that the people on image %(number)s agreed."
+msgstr "Confirmez l'accord des personnes visibles sur l'image %(number)s."
+
+#: mead/publications.py
+msgid "The publication is not complete."
+msgstr "La publication n'est pas complète."
+
+#: mead/publications.py
+msgid "You cannot approve this text. Another person must read it."
+msgstr "Vous ne pouvez pas approuver ce texte. Une autre personne doit le lire."
+
+#: mead/publications.py
+msgid "The text changed after you opened it. Read it again, then decide."
+msgstr "Le texte a changé depuis que vous l'avez ouvert. Relisez-le, puis décidez."
+
+#: mead/publications.py
+msgid "Write what the author must change."
+msgstr "Écrivez ce que l'auteur doit changer."
+
+#: mead/publications.py
+msgid "This publication cannot be deleted."
+msgstr "Cette publication ne peut pas être supprimée."
+
+#: mead/theme.py
+msgid "Simple"
+msgstr "Simple"
+
+#: mead/theme.py
+msgid "Classic"
+msgstr "Classique"
+
+#: mead/theme.py
+msgid "Rounded"
+msgstr "Arrondie"
+
+#: mead/theme.py
+msgid "My font file"
+msgstr "Mon fichier de police"
+
+#: mead/theme.py
+msgid "Choose each colour with the colour picker."
+msgstr "Choisissez chaque couleur avec le sélecteur de couleur."
+
+#: mead/theme.py
+msgid "The text is hard to read on this background. Choose a darker text."
+msgstr "Le texte est difficile à lire sur ce fond. Choisissez un texte plus foncé."
+
+#: mead/theme.py
+msgid "The main colour is hard to read on this background. Choose a darker main colour."
+msgstr "La couleur principale est difficile à lire sur ce fond. Choisissez une couleur plus foncée."
+
+#: mead/uploads.py
+msgid "This file is not an image we can read. Use a JPG, PNG or WebP file."
+msgstr "Ce fichier n'est pas une image lisible. Utilisez un fichier JPG, PNG ou WebP."
+
+#: mead/uploads.py
+#, python-format
+msgid "This file is not a valid %(type)s file."
+msgstr "Ce fichier n'est pas un fichier %(type)s valide."
+
+#: mead/templates/admin/base.html mead/templates/base.html
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+#: mead/templates/admin/base.html mead/templates/base.html
+msgid "Language"
+msgstr "Langue"
+
+#: mead/templates/base.html
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: mead/templates/base.html
+msgid "Footer"
+msgstr "Pied de page"
+
+#: mead/templates/base.html
+msgid "Staff area"
+msgstr "Espace équipe"
+
+#: mead/templates/category.html
+msgid "Nothing is published in this category yet."
+msgstr "Rien n'est encore publié dans cette catégorie."
+
+#: mead/templates/coming_soon.html
+msgid "Welcome"
+msgstr "Bienvenue"
+
+#: mead/templates/coming_soon.html
+msgid "Our site opens soon."
+msgstr "Notre site ouvre bientôt."
+
+#: mead/templates/error.html
+msgid "Error"
+msgstr "Erreur"
+
+#: mead/templates/error.html
+msgid "This page does not exist"
+msgstr "Cette page n'existe pas"
+
+#: mead/templates/error.html
+msgid "The address is wrong, or the page is offline."
+msgstr "L'adresse est fausse, ou la page est hors ligne."
+
+#: mead/templates/error.html
+msgid "You do not have this right"
+msgstr "Vous n'avez pas ce droit"
+
+#: mead/templates/error.html
+msgid "Ask an administrator to change the rights of your account."
+msgstr "Demandez à un administrateur de changer les droits de votre compte."
+
+#: mead/templates/error.html
+msgid "The file is too large"
+msgstr "Le fichier est trop lourd"
+
+#: mead/templates/error.html
+msgid "Choose a file below 20 MB."
+msgstr "Choisissez un fichier de moins de 20 Mo."
+
+#: mead/templates/error.html
+msgid "The form has expired"
+msgstr "Le formulaire a expiré"
+
+#: mead/templates/error.html
+msgid "Go back, reload the page and send the form again."
+msgstr "Revenez en arrière, rechargez la page et renvoyez le formulaire."
+
+#: mead/templates/error.html
+msgid "Go to the home page"
+msgstr "Aller à l'accueil"
+
+#: mead/templates/login.html
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: mead/templates/admin/user.html mead/templates/admin/users.html
+#: mead/templates/login.html mead/templates/setup.html
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: mead/templates/admin/user.html mead/templates/login.html
+#: mead/templates/setup.html
+msgid "Password"
+msgstr "Mot de passe"
+
+#: mead/templates/page.html mead/templates/post.html
+msgid "More information"
+msgstr "Plus d'informations"
+
+#: mead/templates/page.html mead/templates/post.html
+msgid "Photos"
+msgstr "Photos"
+
+#: mead/templates/post.html
+#, python-format
+msgid "Updated on %(date)s"
+msgstr "Mis à jour le %(date)s"
+
+#: mead/templates/admin/publications/detail.html mead/templates/post.html
+msgid "Date"
+msgstr "Date"
+
+#: mead/templates/admin/publications/detail.html
+#: mead/templates/admin/publications/form.html mead/templates/post.html
+msgid "Place"
+msgstr "Lieu"
+
+#: mead/templates/partials/page_documents.html mead/templates/post.html
+msgid "Download the PDF"
+msgstr "Télécharger le PDF"
+
+#: mead/templates/setup.html
+msgid "Set up your site"
+msgstr "Configurez votre site"
+
+#: mead/templates/admin/settings.html mead/templates/setup.html
+msgid "The association"
+msgstr "L'association"
+
+#: mead/templates/admin/settings.html mead/templates/setup.html
+msgid "Full name"
+msgstr "Nom complet"
+
+#: mead/templates/admin/settings.html mead/templates/setup.html
+msgid "Default language"
+msgstr "Langue par défaut"
+
+#: mead/templates/admin/settings.html mead/templates/setup.html
+msgid "Visitors see the language of their browser. This language is for the others."
+msgstr "Les visiteurs voient la langue de leur navigateur. Cette langue sert pour les autres."
+
+#: mead/templates/setup.html
+msgid "Your administrator account"
+msgstr "Votre compte administrateur"
+
+#: mead/templates/admin/settings.html mead/templates/admin/user.html
+#: mead/templates/admin/users.html mead/templates/partials/page_contact.html
+#: mead/templates/partials/page_imprint.html mead/templates/setup.html
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+#: mead/templates/admin/account.html mead/templates/admin/user.html
+#: mead/templates/setup.html mead/views/admin.py mead/views/main.py
+msgid "Use 10 characters or more."
+msgstr "Utilisez 10 caractères ou plus."
+
+#: mead/templates/setup.html
+msgid "Create the site"
+msgstr "Créer le site"
+
+#: mead/templates/admin/account.html
+msgid "Change your password"
+msgstr "Changer votre mot de passe"
+
+#: mead/templates/admin/account.html
+msgid "Current password"
+msgstr "Mot de passe actuel"
+
+#: mead/templates/admin/account.html
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: mead/templates/admin/account.html
+msgid "Change password"
+msgstr "Changer le mot de passe"
+
+#: mead/templates/admin/base.html
+msgid "View the site"
+msgstr "Voir le site"
+
+#: mead/templates/admin/base.html
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: mead/templates/admin/base.html
+msgid "Staff menu"
+msgstr "Menu de l'équipe"
+
+#: mead/templates/admin/base.html mead/templates/admin/dashboard.html
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: mead/templates/admin/base.html mead/templates/admin/publications/index.html
+#: mead/templates/admin/terms.html
+msgid "Publications"
+msgstr "Publications"
+
+#: mead/templates/admin/base.html mead/templates/admin/terms.html
+msgid "Categories"
+msgstr "Catégories"
+
+#: mead/templates/admin/base.html mead/templates/admin/publications/form.html
+#: mead/templates/admin/terms.html
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: mead/templates/admin/base.html mead/templates/admin/dashboard.html
+#: mead/templates/admin/messages.html
+msgid "Messages"
+msgstr "Messages"
+
+#: mead/templates/admin/base.html mead/templates/admin/board.html
+#: mead/templates/partials/page_about.html
+msgid "The board"
+msgstr "Le bureau"
+
+#: mead/templates/admin/base.html mead/templates/admin/menu.html
+msgid "Menu"
+msgstr "Menu"
+
+#: mead/templates/admin/base.html mead/templates/admin/theme.html
+msgid "Theme"
+msgstr "Thème"
+
+#: mead/templates/admin/base.html mead/templates/admin/settings.html
+msgid "Settings"
+msgstr "Réglages"
+
+#: mead/templates/admin/base.html mead/templates/admin/users.html
+msgid "Accounts"
+msgstr "Comptes"
+
+#: mead/templates/admin/board.html mead/templates/admin/board_member.html
+msgid "Add a person"
+msgstr "Ajouter une personne"
+
+#: mead/templates/admin/board.html mead/templates/admin/board_member.html
+#: mead/templates/admin/terms.html mead/templates/partials/page_contact.html
+msgid "Name"
+msgstr "Nom"
+
+#: mead/templates/admin/board.html mead/templates/admin/board_member.html
+msgid "Function"
+msgstr "Fonction"
+
+#: mead/templates/admin/board.html mead/templates/admin/board_member.html
+#: mead/templates/admin/menu.html
+msgid "Position"
+msgstr "Position"
+
+#: mead/templates/admin/board.html mead/templates/admin/terms.html
+msgid "Actions"
+msgstr "Actions"
+
+#: mead/templates/admin/board.html mead/templates/admin/messages.html
+#: mead/templates/admin/terms.html
+msgid "Delete"
+msgstr "Supprimer"
+
+#: mead/templates/admin/board.html
+#, python-format
+msgid "Delete %(name)s? You cannot undo this."
+msgstr "Supprimer %(name)s ? Cette action est définitive."
+
+#: mead/templates/admin/board.html
+msgid "Add the members of the board. They appear on the page about the association."
+msgstr "Ajoutez les membres du bureau. Ils apparaissent sur la page de présentation de l'association."
+
+#: mead/templates/admin/board_member.html
+msgid "Board member"
+msgstr "Membre du bureau"
+
+#: mead/templates/admin/board_member.html
+msgid "Email address (optional)"
+msgstr "Adresse e-mail (facultatif)"
+
+#: mead/templates/admin/board_member.html
+msgid "The contact page shows this address."
+msgstr "La page de contact affiche cette adresse."
+
+#: mead/templates/admin/board_member.html
+msgid "Photo (optional)"
+msgstr "Photo (facultatif)"
+
+#: mead/templates/admin/board_member.html
+msgid "Ask the person before you publish a photo."
+msgstr "Demandez l'accord de la personne avant de publier une photo."
+
+#: mead/templates/admin/board_member.html
+msgid "Delete the photo"
+msgstr "Supprimer la photo"
+
+#: mead/templates/admin/board_member.html mead/templates/admin/terms.html
+#: mead/templates/admin/user.html
+msgid "Save"
+msgstr "Enregistrer"
+
+#: mead/templates/admin/board_member.html mead/templates/admin/terms.html
+#: mead/templates/admin/user.html
+msgid "Cancel"
+msgstr "Annuler"
+
+#: mead/templates/admin/dashboard.html
+#: mead/templates/admin/publications/index.html
+msgid "Write"
+msgstr "Écrire"
+
+#: mead/templates/admin/dashboard.html mead/templates/admin/macros.html
+#: mead/templates/admin/publications/index.html
+msgid "Waiting for approval"
+msgstr "En attente d'approbation"
+
+#: mead/templates/admin/dashboard.html
+msgid "Nothing waits for approval."
+msgstr "Rien n'attend d'approbation."
+
+#: mead/templates/admin/dashboard.html
+msgid "Drafts"
+msgstr "Brouillons"
+
+#: mead/templates/admin/dashboard.html
+msgid "There is no draft."
+msgstr "Il n'y a aucun brouillon."
+
+#: mead/templates/admin/dashboard.html
+msgid "Figures"
+msgstr "Chiffres"
+
+#: mead/templates/admin/dashboard.html
+msgid "Page views"
+msgstr "Pages vues"
+
+#: mead/templates/admin/macros.html
+msgid "Online"
+msgstr "En ligne"
+
+#: mead/templates/admin/macros.html
+#: mead/templates/admin/publications/detail.html
+#: mead/templates/admin/publications/form.html
+msgid "To correct"
+msgstr "À corriger"
+
+#: mead/templates/admin/macros.html
+msgid "Offline"
+msgstr "Hors ligne"
+
+#: mead/templates/admin/macros.html
+msgid "Draft"
+msgstr "Brouillon"
+
+#: mead/templates/admin/macros.html mead/templates/admin/publications/form.html
+msgid "Title"
+msgstr "Titre"
+
+#: mead/templates/admin/macros.html
+#: mead/templates/admin/publications/index.html
+msgid "Type"
+msgstr "Type"
+
+#: mead/templates/admin/macros.html
+msgid "Number"
+msgstr "Numéro"
+
+#: mead/templates/admin/macros.html mead/templates/admin/menu.html
+#: mead/templates/admin/users.html
+msgid "Status"
+msgstr "État"
+
+#: mead/templates/admin/macros.html
+msgid "Views"
+msgstr "Vues"
+
+#: mead/templates/admin/macros.html
+#: mead/templates/admin/publications/detail.html
+msgid "No title"
+msgstr "Sans titre"
+
+#: mead/templates/admin/menu.html
+msgid "A page appears in the menu when it is online. Small numbers come first."
+msgstr "Une page apparaît dans le menu quand elle est en ligne. Les petits nombres passent en premier."
+
+#: mead/templates/admin/menu.html
+msgid "Hidden"
+msgstr "Cachée"
+
+#: mead/templates/admin/menu.html
+msgid "Top"
+msgstr "En haut"
+
+#: mead/templates/admin/menu.html
+msgid "Bottom"
+msgstr "En bas"
+
+#: mead/templates/admin/menu.html
+msgid "Top and bottom"
+msgstr "En haut et en bas"
+
+#: mead/templates/admin/menu.html
+msgid "Place in the menu"
+msgstr "Place dans le menu"
+
+#: mead/templates/admin/menu.html
+msgid "Save menu"
+msgstr "Enregistrer le menu"
+
+#: mead/templates/admin/messages.html
+msgid "Delete this message? You cannot undo this."
+msgstr "Supprimer ce message ? Cette action est définitive."
+
+#: mead/templates/admin/messages.html
+msgid "No message yet. The messages of the contact form appear here."
+msgstr "Aucun message. Les messages du formulaire de contact apparaissent ici."
+
+#: mead/templates/admin/publications/form.html
+#: mead/templates/admin/settings.html
+msgid "None"
+msgstr "Aucune"
+
+#: mead/templates/admin/settings.html
+msgid "The site shows this name everywhere, for example with “e.V.”."
+msgstr "Le site affiche ce nom partout, par exemple avec « e.V. »."
+
+#: mead/templates/admin/settings.html
+msgid "Short description"
+msgstr "Description courte"
+
+#: mead/templates/admin/settings.html
+msgid "Home page buttons"
+msgstr "Boutons de la page d'accueil"
+
+#: mead/templates/admin/settings.html
+msgid "Main button"
+msgstr "Bouton principal"
+
+#: mead/templates/admin/settings.html
+msgid "Second button"
+msgstr "Second bouton"
+
+#: mead/templates/admin/settings.html
+msgid "A button appears when its page is online."
+msgstr "Un bouton apparaît quand sa page est en ligne."
+
+#: mead/templates/admin/settings.html
+msgid "Contact"
+msgstr "Contact"
+
+#: mead/templates/admin/settings.html
+msgid "Email address for membership requests"
+msgstr "Adresse e-mail pour les demandes d'adhésion"
+
+#: mead/templates/admin/settings.html
+msgid "Email address for data protection"
+msgstr "Adresse e-mail pour la protection des données"
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
+msgid "Phone"
+msgstr "Téléphone"
+
+#: mead/templates/admin/settings.html
+msgid "Postal address"
+msgstr "Adresse postale"
+
+#: mead/templates/admin/settings.html
+msgid "Legal notice"
+msgstr "Mentions légales"
+
+#: mead/templates/admin/settings.html
+msgid "Representatives"
+msgstr "Représentants"
+
+#: mead/templates/admin/settings.html
+msgid "One person per line, with the function."
+msgstr "Une personne par ligne, avec sa fonction."
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
+msgid "Register court"
+msgstr "Tribunal d'enregistrement"
+
+#: mead/templates/admin/settings.html
+msgid "Leave it empty until the association is registered."
+msgstr "Laissez ce champ vide tant que l'association n'est pas enregistrée."
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
+msgid "Register number"
+msgstr "Numéro d'enregistrement"
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_imprint.html
+msgid "VAT ID"
+msgstr "Numéro de TVA"
+
+#: mead/templates/admin/settings.html
+msgid "Donations"
+msgstr "Dons"
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_donate.html
+msgid "Account holder"
+msgstr "Titulaire du compte"
+
+#: mead/templates/admin/settings.html mead/templates/partials/page_donate.html
+msgid "Bank"
+msgstr "Banque"
+
+#: mead/templates/admin/settings.html
+msgid "Social networks"
+msgstr "Réseaux sociaux"
+
+#: mead/templates/admin/settings.html
+msgid "Save settings"
+msgstr "Enregistrer les réglages"
+
+#: mead/templates/admin/terms.html
+msgid "Rename"
+msgstr "Renommer"
+
+#: mead/templates/admin/terms.html
+msgid "Add"
+msgstr "Ajouter"
+
+#: mead/templates/admin/terms.html
+#, python-format
+msgid "Delete %(name)s? The publications stay online."
+msgstr "Supprimer %(name)s ? Les publications restent en ligne."
+
+#: mead/templates/admin/theme.html
+msgid "Delete the current file"
+msgstr "Supprimer le fichier actuel"
+
+#: mead/templates/admin/theme.html
+msgid "Font file (WOFF2)"
+msgstr "Fichier de police (WOFF2)"
+
+#: mead/templates/admin/theme.html
+msgid "Logo"
+msgstr "Logo"
+
+#: mead/templates/admin/theme.html
+msgid "An SVG file stays sharp at every size."
+msgstr "Un fichier SVG reste net à toutes les tailles."
+
+#: mead/templates/admin/theme.html
+msgid "Browser tab icon"
+msgstr "Icône de l'onglet du navigateur"
+
+#: mead/templates/admin/theme.html
+msgid "Without an icon, the site uses the logo."
+msgstr "Sans icône, le site utilise le logo."
+
+#: mead/templates/admin/theme.html
+msgid "Colours"
+msgstr "Couleurs"
+
+#: mead/templates/admin/theme.html
+msgid "Main colour: buttons and links"
+msgstr "Couleur principale : boutons et liens"
+
+#: mead/templates/admin/theme.html
+msgid "Second colour: decorative lines"
+msgstr "Couleur secondaire : lignes décoratives"
+
+#: mead/templates/admin/publications/form.html mead/templates/admin/theme.html
+msgid "Text"
+msgstr "Texte"
+
+#: mead/templates/admin/theme.html
+msgid "Background"
+msgstr "Fond"
+
+#: mead/templates/admin/theme.html
+msgid "The site refuses colours that are hard to read (WCAG AA)."
+msgstr "Le site refuse les couleurs difficiles à lire (WCAG AA)."
+
+#: mead/templates/admin/theme.html
+msgid "Fonts"
+msgstr "Polices"
+
+#: mead/templates/admin/theme.html
+msgid "Headings"
+msgstr "Titres"
+
+#: mead/templates/admin/theme.html
+msgid "The site itself serves the font files. No visitor data goes to another company."
+msgstr "Le site héberge lui-même les polices. Aucune donnée des visiteurs ne part vers une autre entreprise."
+
+#: mead/templates/admin/theme.html
+msgid "Save theme"
+msgstr "Enregistrer le thème"
+
+#: mead/templates/admin/user.html mead/templates/admin/users.html
+msgid "Add an account"
+msgstr "Ajouter un compte"
+
+#: mead/templates/admin/user.html
+msgid "New password (optional)"
+msgstr "Nouveau mot de passe (facultatif)"
+
+#: mead/templates/admin/user.html mead/templates/admin/users.html
+msgid "Rights"
+msgstr "Droits"
+
+#: mead/templates/admin/user.html
+msgid "Writes publications and sends them for approval"
+msgstr "Écrit les publications et les envoie pour approbation"
+
+#: mead/templates/admin/user.html
+msgid "Approves and publishes the texts of other people"
+msgstr "Approuve et publie les textes des autres personnes"
+
+#: mead/templates/admin/user.html
+msgid "Administers the site: theme, settings, menu and accounts"
+msgstr "Administre le site : thème, réglages, menu et comptes"
+
+#: mead/templates/admin/user.html
+msgid "The account can sign in"
+msgstr "Le compte peut se connecter"
+
+#: mead/templates/admin/users.html
+msgid "Writes"
+msgstr "Écrit"
+
+#: mead/templates/admin/users.html
+msgid "Approves"
+msgstr "Approuve"
+
+#: mead/templates/admin/users.html
+msgid "Administers the site"
+msgstr "Administre le site"
+
+#: mead/templates/admin/users.html
+msgid "These accounts are for the people who run the site. A person never approves their own text, so you need at least 2 accounts."
+msgstr "Ces comptes sont pour les personnes qui gèrent le site. Une personne n'approuve jamais son propre texte : il faut donc au moins 2 comptes."
+
+#: mead/templates/admin/users.html
+msgid "Active"
+msgstr "Actif"
+
+#: mead/templates/admin/users.html
+msgid "Blocked"
+msgstr "Bloqué"
+
+#: mead/templates/admin/publications/detail.html
+#, python-format
+msgid "Last change by %(name)s on %(date)s"
+msgstr "Dernière modification par %(name)s le %(date)s"
+
+#: mead/templates/admin/publications/detail.html
+#, python-format
+msgid "Approved by %(name)s on %(date)s"
+msgstr "Approuvé par %(name)s le %(date)s"
+
+#: mead/templates/admin/publications/detail.html
+msgid "The public still sees the previous version. The text below replaces it after approval."
+msgstr "Le public voit encore la version précédente. Le texte ci-dessous la remplace après approbation."
+
+#: mead/templates/admin/publications/detail.html
+msgid "Before you ask for approval"
+msgstr "Avant de demander l'approbation"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Edit"
+msgstr "Modifier"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Ask for approval"
+msgstr "Demander l'approbation"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Preview"
+msgstr "Aperçu"
+
+#: mead/templates/admin/publications/detail.html
+msgid "View online"
+msgstr "Voir en ligne"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Take offline"
+msgstr "Mettre hors ligne"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Take this publication offline? It keeps its number."
+msgstr "Mettre cette publication hors ligne ? Elle garde son numéro."
+
+#: mead/templates/admin/publications/detail.html
+msgid "Delete draft"
+msgstr "Supprimer le brouillon"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Delete this draft? You cannot undo this."
+msgstr "Supprimer ce brouillon ? Cette action est définitive."
+
+#: mead/templates/admin/publications/detail.html
+msgid "The 3 languages"
+msgstr "Les 3 langues"
+
+#: mead/templates/admin/publications/detail.html
+#: mead/templates/admin/publications/form.html
+#, python-format
+msgid "Image %(number)s"
+msgstr "Image %(number)s"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Your decision"
+msgstr "Votre décision"
+
+#: mead/templates/admin/publications/detail.html
+msgid "The publication becomes public immediately, in the 3 languages."
+msgstr "La publication devient publique immédiatement, dans les 3 langues."
+
+#: mead/templates/admin/publications/detail.html
+msgid "Approve and publish"
+msgstr "Approuver et publier"
+
+#: mead/templates/admin/publications/detail.html
+msgid "What must the author change?"
+msgstr "Que doit changer l'auteur ?"
+
+#: mead/templates/admin/publications/detail.html
+msgid "Send back"
+msgstr "Renvoyer"
+
+#: mead/templates/admin/publications/detail.html
+msgid "You wrote or sent this text. Another person must approve it."
+msgstr "Vous avez écrit ou envoyé ce texte. Une autre personne doit l'approuver."
+
+#: mead/templates/admin/publications/form.html
+msgid "What the image shows"
+msgstr "Ce que montre l'image"
+
+#: mead/templates/admin/publications/form.html
+msgid "Author and licence"
+msgstr "Auteur et licence"
+
+#: mead/templates/admin/publications/form.html
+msgid "For example: Photo: Anna Muster, CC BY 4.0"
+msgstr "Par exemple : Photo : Anna Muster, CC BY 4.0"
+
+#: mead/templates/admin/publications/form.html
+msgid "The people on the image agreed, or nobody can be recognised"
+msgstr "Les personnes visibles ont donné leur accord, ou personne n'est reconnaissable"
+
+#: mead/templates/admin/publications/form.html
+msgid "The image is generated with AI"
+msgstr "L'image est générée par IA"
+
+#: mead/templates/admin/publications/form.html
+msgid "This text waits for approval. If you save a change, you must ask for approval again."
+msgstr "Ce texte attend une approbation. Si vous enregistrez un changement, vous devrez la demander à nouveau."
+
+#: mead/templates/admin/publications/form.html
+msgid "Bold"
+msgstr "Gras"
+
+#: mead/templates/admin/publications/form.html
+msgid "Italic"
+msgstr "Italique"
+
+#: mead/templates/admin/publications/form.html
+msgid "Underline"
+msgstr "Souligné"
+
+#: mead/templates/admin/publications/form.html
+msgid "Heading"
+msgstr "Titre"
+
+#: mead/templates/admin/publications/form.html
+msgid "Small heading"
+msgstr "Petit titre"
+
+#: mead/templates/admin/publications/form.html
+msgid "List"
+msgstr "Liste"
+
+#: mead/templates/admin/publications/form.html
+msgid "Numbered list"
+msgstr "Liste numérotée"
+
+#: mead/templates/admin/publications/form.html
+msgid "Quote"
+msgstr "Citation"
+
+#: mead/templates/admin/publications/form.html
+msgid "Link"
+msgstr "Lien"
+
+#: mead/templates/admin/publications/form.html
+msgid "Remove the format"
+msgstr "Enlever la mise en forme"
+
+#: mead/templates/admin/publications/form.html
+msgid "Date and place"
+msgstr "Date et lieu"
+
+#: mead/templates/admin/publications/form.html
+msgid "Start"
+msgstr "Début"
+
+#: mead/templates/admin/publications/form.html
+msgid "End (optional)"
+msgstr "Fin (facultatif)"
+
+#: mead/templates/admin/publications/form.html
+msgid "PDF file"
+msgstr "Fichier PDF"
+
+#: mead/templates/admin/publications/form.html
+msgid "Replace the file"
+msgstr "Remplacer le fichier"
+
+#: mead/templates/admin/publications/form.html
+msgid "Add a file"
+msgstr "Ajouter un fichier"
+
+#: mead/templates/admin/publications/form.html
+msgid "Images"
+msgstr "Images"
+
+#: mead/templates/admin/publications/form.html
+msgid "Prefer real photos of your events. Use an AI image only as a last resort."
+msgstr "Préférez de vraies photos de vos événements. N'utilisez une image IA qu'en dernier ressort."
+
+#: mead/templates/admin/publications/form.html
+msgid "Delete this image"
+msgstr "Supprimer cette image"
+
+#: mead/templates/admin/publications/form.html
+msgid "Add an image"
+msgstr "Ajouter une image"
+
+#: mead/templates/admin/publications/form.html
+msgid "Image file"
+msgstr "Fichier image"
+
+#: mead/templates/admin/publications/form.html
+msgid "Save the draft to add more images."
+msgstr "Enregistrez le brouillon pour ajouter d'autres images."
+
+#: mead/templates/admin/publications/form.html
+msgid "Classification"
+msgstr "Classement"
+
+#: mead/templates/admin/publications/form.html
+msgid "Category"
+msgstr "Catégorie"
+
+#: mead/templates/admin/publications/form.html
+msgid "Web address for more information (optional)"
+msgstr "Adresse web pour plus d'informations (facultatif)"
+
+#: mead/templates/admin/publications/form.html
+msgid "Save draft"
+msgstr "Enregistrer le brouillon"
+
+#: mead/templates/admin/publications/form.html
+msgid "Save and ask for approval"
+msgstr "Enregistrer et demander l'approbation"
+
+#: mead/templates/admin/publications/form.html
+#: mead/templates/partials/preview_bar.html
+msgid "Back to the publication"
+msgstr "Retour à la publication"
+
+#: mead/templates/admin/publications/index.html
+msgid "All"
+msgstr "Tous"
+
+#: mead/templates/admin/publications/index.html
+msgid "Filter"
+msgstr "Filtrer"
+
+#: mead/templates/admin/publications/index.html
+msgid "No publication matches. Write the first one."
+msgstr "Aucune publication ne correspond. Écrivez la première."
+
+#: mead/templates/admin/publications/index.html
+#: mead/templates/partials/page_news.html
+msgid "Pages"
+msgstr "Pages"
+
+#: mead/templates/admin/publications/index.html
+#: mead/templates/partials/page_news.html
+msgid "Newer"
+msgstr "Plus récent"
+
+#: mead/templates/admin/publications/index.html
+#: mead/templates/partials/page_news.html
+msgid "Older"
+msgstr "Plus ancien"
+
+#: mead/templates/partials/page_contact.html
+msgid "Write to us"
+msgstr "Écrivez-nous"
+
+#: mead/templates/partials/page_contact.html
+msgid "Message"
+msgstr "Message"
+
+#: mead/templates/partials/page_contact.html
+msgid "We use these details only to reply to you."
+msgstr "Nous utilisons ces informations seulement pour vous répondre."
+
+#: mead/templates/partials/page_contact.html
+msgid "Send message"
+msgstr "Envoyer le message"
+
+#: mead/templates/partials/page_contact.html
+msgid "Contact details"
+msgstr "Coordonnées"
+
+#: mead/templates/partials/page_documents.html
+msgid "Documents"
+msgstr "Documents"
+
+#: mead/templates/partials/page_documents.html
+msgid "The first documents will appear here."
+msgstr "Les premiers documents apparaîtront ici."
+
+#: mead/templates/partials/page_donate.html
+msgid "Bank details"
+msgstr "Coordonnées bancaires"
+
+#: mead/templates/partials/page_events.html
+#: mead/templates/partials/page_home.html
+msgid "Next events"
+msgstr "Prochains événements"
+
+#: mead/templates/partials/page_events.html
+#: mead/templates/partials/page_home.html
+msgid "No event is planned at the moment."
+msgstr "Aucun événement n'est prévu pour le moment."
+
+#: mead/templates/partials/page_events.html
+msgid "Past events"
+msgstr "Événements passés"
+
+#: mead/templates/partials/page_home.html
+#: mead/templates/partials/page_news.html
+msgid "Latest news"
+msgstr "Dernières actualités"
+
+#: mead/templates/partials/page_home.html
+#: mead/templates/partials/page_news.html
+msgid "The first news will appear here."
+msgstr "Les premières actualités apparaîtront ici."
+
+#: mead/templates/partials/page_imprint.html
+msgid "Association"
+msgstr "Association"
+
+#: mead/templates/partials/page_imprint.html
+msgid "Address"
+msgstr "Adresse"
+
+#: mead/templates/partials/page_imprint.html
+msgid "Represented by"
+msgstr "Représentée par"
+
+#: mead/templates/partials/page_membership.html
+msgid "Membership request"
+msgstr "Demande d'adhésion"
+
+#: mead/templates/partials/page_membership.html
+msgid "Ask for membership by email"
+msgstr "Demander l'adhésion par e-mail"
+
+#: mead/templates/partials/page_privacy.html
+msgid "Data protection contact"
+msgstr "Contact pour la protection des données"
+
+#: mead/templates/partials/preview_bar.html
+msgid "Preview. The public does not see this version."
+msgstr "Aperçu. Le public ne voit pas cette version."
+
+#: mead/templates/partials/publication_parts.html
+msgid "Image generated with AI"
+msgstr "Image générée par IA"
+
+#: mead/views/admin.py
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: mead/views/admin.py
+msgid "Add the name of the association."
+msgstr "Ajoutez le nom de l'association."
+
+#: mead/views/admin.py
+msgid "The IBAN is not correct. Compare it with the bank document."
+msgstr "L'IBAN n'est pas correct. Comparez-le avec le document de la banque."
+
+#: mead/views/admin.py
+msgid "Theme saved."
+msgstr "Thème enregistré."
+
+#: mead/views/admin.py
+msgid "Add the font file (WOFF2), or choose another font."
+msgstr "Ajoutez le fichier de police (WOFF2), ou choisissez une autre police."
+
+#: mead/views/admin.py
+msgid "Menu saved."
+msgstr "Menu enregistré."
+
+#: mead/views/admin.py
+msgid "Add the name, and the function in the 3 languages."
+msgstr "Ajoutez le nom, et la fonction dans les 3 langues."
+
+#: mead/views/admin.py
+msgid "Board member saved."
+msgstr "Membre du bureau enregistré."
+
+#: mead/views/admin.py
+msgid "Board member deleted."
+msgstr "Membre du bureau supprimé."
+
+#: mead/views/admin.py
+msgid "Add a username and a valid email address."
+msgstr "Ajoutez un nom d'utilisateur et une adresse e-mail valide."
+
+#: mead/views/admin.py
+msgid "Account saved."
+msgstr "Compte enregistré."
+
+#: mead/views/admin.py
+msgid "This username or email address is already in use."
+msgstr "Ce nom d'utilisateur ou cette adresse e-mail est déjà utilisé."
+
+#: mead/views/admin.py
+msgid "Saved."
+msgstr "Enregistré."
+
+#: mead/views/admin.py
+msgid "Add the name in the 3 languages."
+msgstr "Ajoutez le nom dans les 3 langues."
+
+#: mead/views/admin.py
+msgid "Deleted."
+msgstr "Supprimé."
+
+#: mead/views/admin.py
+msgid "Message deleted."
+msgstr "Message supprimé."
+
+#: mead/views/main.py
+msgid "Enter your name, a valid email address and a message."
+msgstr "Indiquez votre nom, une adresse e-mail valide et un message."
+
+#: mead/views/main.py
+msgid "Message sent. We will reply by email."
+msgstr "Message envoyé. Nous vous répondrons par e-mail."
+
+#: mead/views/main.py
+msgid "The username or the password is wrong. Try again."
+msgstr "Le nom d'utilisateur ou le mot de passe est faux. Réessayez."
+
+#: mead/views/main.py
+msgid "You are signed out."
+msgstr "Vous êtes déconnecté."
+
+#: mead/views/main.py
+msgid "The current password is wrong."
+msgstr "Le mot de passe actuel est faux."
+
+#: mead/views/main.py
+msgid "Password changed."
+msgstr "Mot de passe changé."
+
+#: mead/views/publications.py
+msgid "Sent for approval."
+msgstr "Envoyé pour approbation."
+
+#: mead/views/publications.py
+#, python-format
+msgid "Published with number %(number)s."
+msgstr "Publié avec le numéro %(number)s."
+
+#: mead/views/publications.py
+msgid "Sent back to the author."
+msgstr "Renvoyé à l'auteur."
+
+#: mead/views/publications.py
+msgid "The publication is offline."
+msgstr "La publication est hors ligne."
+
+#: mead/views/publications.py
+msgid "Draft deleted."
+msgstr "Brouillon supprimé."
+
+#: mead/views/publications.py
+msgid "Draft saved, but not sent for approval."
+msgstr "Brouillon enregistré, mais pas envoyé pour approbation."
+
+#: mead/views/publications.py
+msgid "Draft saved."
+msgstr "Brouillon enregistré."
+
+#: mead/views/setup.py
+msgid "The site is ready. Create a second account to approve the pages."
+msgstr "Le site est prêt. Créez un second compte pour approuver les pages."
+
+#: mead/views/setup.py
+msgid "Fill in every field. The password needs 10 characters or more."
+msgstr "Remplissez tous les champs. Le mot de passe doit avoir 10 caractères ou plus."
+

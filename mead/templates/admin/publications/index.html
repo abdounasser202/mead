@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Publications") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("Publications") }}</h1>
+<div class="stack">
+    {% if current_user.can_write %}
+    <section>
+        <h2>{{ _("Write") }}</h2>
+        {% include "partials/new_publication.html" %}
+    </section>
+    {% endif %}
+    <form class="actions">
+        <label for="kind">{{ _("Type") }}</label>
+        <select id="kind" name="kind" class="select-inline">
+            <option value="">{{ _("All") }}</option>
+            {% for kind, label in KIND_LABELS.items() %}
+            <option value="{{ kind.value }}" {% if kind.value == selected_kind %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        {{ ui.checkbox("waiting", _("Waiting for approval"), request.args.waiting) }}
+        <button class="btn-outline">{{ _("Filter") }}</button>
+    </form>
+    {% if pagination.items %}
+    {{ ui.publication_table(pagination.items) }}
+    {% else %}
+    <p>{{ _("No publication matches. Write the first one.") }}</p>
+    {% endif %}
+    {% if pagination.pages > 1 %}
+    <nav class="actions" aria-label="{{ _('Pages') }}">
+        {% set filters = {"kind": selected_kind, "waiting": request.args.waiting} %}
+        {% if pagination.has_prev %}<a href="{{ url_for('publications.index', page=pagination.prev_num, **filters) }}">{{ _("Newer") }}</a>{% endif %}
+        <span>{{ pagination.page }} / {{ pagination.pages }}</span>
+        {% if pagination.has_next %}<a href="{{ url_for('publications.index', page=pagination.next_num, **filters) }}">{{ _("Older") }}</a>{% endif %}
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

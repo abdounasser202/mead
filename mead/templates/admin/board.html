@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("The board") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("The board") }}</h1>
+<div class="stack">
+    <p><a class="btn" href="{{ url_for('admin.board_member') }}">{{ _("Add a person") }}</a></p>
+    {% if members %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">{{ _("Name") }}</th><th scope="col">{{ _("Function") }}</th><th scope="col">{{ _("Position") }}</th><th scope="col">{{ _("Actions") }}</th></tr></thead>
+            <tbody>
+                {% for member in members %}
+                <tr>
+                    <td><a href="{{ url_for('admin.board_member', id=member.id) }}">{{ member.name }}</a></td>
+                    <td>{{ member.role|translate }}</td>
+                    <td>{{ member.position }}</td>
+                    <td>{{ ui.post_button(url_for("admin.delete_board_member", id=member.id), _("Delete"), confirm=_("Delete %(name)s? You cannot undo this.", name=member.name)) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>{{ _("Add the members of the board. They appear on the page about the association.") }}</p>
+    {% endif %}
+</div>
+{% endblock %}

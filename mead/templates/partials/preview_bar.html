@@ -1,0 +1,6 @@
+{% if is_preview %}
+<p class="notice">
+    {{ _("Preview. The public does not see this version.") }}
+    <a href="{{ url_for('publications.detail', id=publication.id) }}">{{ _("Back to the publication") }}</a>
+</p>
+{% endif %}

@@ -1,67 +1,59 @@
-from flask import Blueprint, render_template, request, redirect, url_for, current_app
-from mead.models import db, Settings, User, Post
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask_babel import gettext as _
+from flask_login import login_user
 from werkzeug.security import generate_password_hash
+
+from mead.i18n import get_settings
+from mead.models import LANGUAGES, Settings, User, db
+from mead.starter_pages import add_starter_pages
+from mead.views.main import MINIMUM_PASSWORD_LENGTH
 
 setup = Blueprint("setup", __name__)
 
 
 @setup.route("/setup", methods=["GET", "POST"])
-def setup_blog():
-    """
-    When the blog is launched the first time, we need to set it up !
-    """
-    if Settings.query.first() is not None:
+def setup_site():
+    """Create the association, its first administrator and the draft pages."""
+    if get_settings() is not None:
         return redirect(url_for("main.home"))
 
     if request.method == "POST":
-        try:
+        name = request.form.get("name", "").strip()
+        username = request.form.get("username", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+        language = request.form.get("default_language")
+        if (
+            name
+            and username
+            and "@" in email
+            and language in LANGUAGES
+            and len(password) >= MINIMUM_PASSWORD_LENGTH
+        ):
             settings = Settings(
-                blog_name=request.form["blog_name"],
-                blog_description=request.form["blog_description"],
+                name=name, default_language=language, email=email, description={}
             )
-            db.session.add(settings)
-
-            admin = User(
-                username=request.form["admin_username"],
-                email=request.form["admin_email"],
-                password=generate_password_hash(request.form["admin_password"]),
-                role="admin",
+            user = User(
+                username=username,
+                email=email,
+                password=generate_password_hash(password),
+                is_admin=True,
+                can_write=True,
+                can_approve=True,
             )
-            db.session.add(admin)
+            db.session.add_all([settings, user])
+            db.session.flush()
+            add_starter_pages(settings, user)
             db.session.commit()
+            login_user(user)
+            flash(
+                _("The site is ready. Create a second account to approve the pages."),
+                "success",
+            )
+            return redirect(url_for("admin.users"))
+        flash(
+            _("Fill in every field. The password needs 10 characters or more."),
+            "error",
+        )
 
-            # create default page content (Now and Projects)
-            # for more info about Now page -> https://now.page/
-            static_pages = [
-                {
-                    "title": "Now",
-                    "content":"""Describe what you are doing actually to keep
-                    your readers updated. For more info visit  https://now.page/
-                    """,
-                    "is_page":True
-                },
-                {
-                    "title": "Projects",
-                    "content": "Talk about your projects here",
-                    "is_page":True
-                }
-            ]
-
-            for page in static_pages:
-                pages = Post(
-                    title=page.get("title"),
-                    slug=page.get("title").lower(),
-                    content=page.get("content"),
-                    is_page=page.get("is_page"),
-                    author_id=admin.id
-                )
-                db.session.add(pages)
-                db.session.commit()
-
-            return redirect(url_for("blog.index"))
-        except Exception as e:
-            print(f"Setup error: {e}")
-            db.session.rollback()
-            return "Error creating blog settings", 500
-
-    return render_template("admin/setup.html")
+    return render_template("setup.html")

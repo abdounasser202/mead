@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Menu") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("Menu") }}</h1>
+<p>{{ _("A page appears in the menu when it is online. Small numbers come first.") }}</p>
+{% set locations = {"none": _("Hidden"), "header": _("Top"), "footer": _("Bottom"), "both": _("Top and bottom")} %}
+<form method="post" class="stack">
+    {{ ui.csrf() }}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">{{ _("Page") }}</th><th scope="col">{{ _("Status") }}</th><th scope="col">{{ _("Place in the menu") }}</th><th scope="col">{{ _("Position") }}</th></tr></thead>
+            <tbody>
+                {% for page in pages %}
+                {% set title = (page.live or page.working).title|translate %}
+                <tr>
+                    <td><a href="{{ url_for('publications.detail', id=page.id) }}">{{ title }}</a></td>
+                    <td>{{ ui.status(page) }}</td>
+                    <td><select name="location_{{ page.id }}" aria-label="{{ _('Place in the menu') }}: {{ title }}">
+                        {% for value, label in locations.items() %}<option value="{{ value }}" {% if value == page.menu_location %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select></td>
+                    <td><input type="number" name="position_{{ page.id }}" value="{{ page.menu_position }}" aria-label="{{ _('Position') }}: {{ title }}"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="actions"><button class="btn-accent">{{ _("Save menu") }}</button></div>
+</form>
+{% endblock %}

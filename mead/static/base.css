@@ -1,0 +1,554 @@
+/* The base stylesheet. Copy this file into a new product as the first CSS it
+   has, then override only the palette block. Nothing else is a per-product
+   decision.
+
+   Geometry comes from shadcn/ui: controls are 36px tall, 32px small, 40px
+   large, text 14px, weight 500, border 1px, focus ring 3px. The one departure
+   is the radius: shadcn ships 10px, this system ships 4px, the smallest step
+   of the 4px scale (decided 2026-10-18, universal from that date).
+
+   Rules this file assumes:
+   - One radius, --radius, and only on a component that draws a visible edge.
+     Never on a layout container with no edge, never on a table cell, never on
+     a component whose vendor drives its own corners per state.
+     Check: grep -rn "border-radius" static/ returns var(--radius), or a 0 on
+     an excluded component, and no other value.
+   - No box-shadow. A border or a quiet fill does the same work.
+   - No raw hex outside the palette block.
+   - No web font. The system sans is the font.
+
+   See references/design-system.md in the frontend skill for the reasons. */
+
+/* ---------- Palette: choose four, the rest is computed ---------- */
+
+/* A product picks the ink, the paper and one accent. Every quiet surface,
+   every line and every step of grey below is the ink at a fixed opacity over
+   the paper, so the palette stays one decision rather than eleven.
+
+   Each step is the ink at a fixed opacity over the paper, so a new colour
+   changes the whole ladder at once.
+   Check: every hex outside this block is a defect. */
+
+:root {
+  --ink: #141414;         /* text, and the fill of a primary control */
+  --paper: #ffffff;       /* the ground everything sits on */
+  --accent: #141414;      /* the one brand colour */
+  --accent-hover: #000000;
+}
+
+/* Derived. Do not hand-pick these — change --ink or --paper instead. */
+:root {
+  --bg: var(--paper);
+  --surface: var(--paper);
+  --surface-2: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --surface-3: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 11%, var(--paper));
+  --line-strong: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --ink-soft: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --ink-muted: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --on-accent: var(--paper);
+}
+
+/* ---------- Geometry and type: never rewritten ---------- */
+
+:root {
+  --control-h: 36px;
+  --control-h-sm: 32px;
+  --control-h-lg: 40px;
+  --control-px: 16px;     /* button, shadcn px-4 */
+  --control-px-sm: 12px;
+  --control-px-lg: 24px;
+  --field-px: 12px;       /* input and select, shadcn px-3 */
+  --control-gap: 8px;     /* label to icon inside a control */
+  --control-font: 14px;   /* a control is 14px at every density */
+  --weight-medium: 500;   /* the only weight above 400 */
+  --border: 1px;
+  --radius: 4px;          /* the smallest step of the scale, on a visible edge */
+  --ring: 1px;
+  --icon: 16px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --content: 1100px;      /* the page column */
+  --prose: 42rem;         /* the reading column */
+  --gutter: var(--space-6);
+  --card-min: 260px;      /* smallest card before the grid drops a column */
+
+  --text-base: 16px;      /* content site */
+  --text-small: 14px;
+  --text-tiny: 12px;
+  --leading: 1.6;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell,
+          "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* A finger is not a pointer. Under a coarse pointer the control step becomes
+   44px in both densities: an accessibility floor, not a style, so it lives
+   with the tokens rather than in each product. */
+@media (pointer: coarse) {
+  :root { --control-h: 44px; }
+}
+
+/* Dense product UI: lists, tables, tools, desktop shells.
+
+   The control drops to shadcn's own small step — 32px, and a button pads the
+   same 12px as a field, which is how shadcn pads at that size. h-9 is a size
+   made for a web page and reads as heavy in an app window.
+
+   A dense product uses this one size and nothing else: .btn-sm and .btn-lg
+   belong to a content site. Two control sizes in one dense UI is how a
+   product ends with five. */
+.density-app {
+  --text-base: 14px;
+  --leading: 1.5;
+  --gutter: var(--space-4);
+  --control-h: 32px;
+  --control-px: 12px;
+}
+
+/* ---------- Reset ---------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: var(--leading);
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* The ring is the focus signal on every focusable thing, controls included.
+
+   One pixel, at full strength. The thickness and the strength trade against
+   each other: a 3px ring at half strength read as a grey slab, and thinning
+   it while also lightening it would leave nothing to see. At 1px the ring is
+   a line rather than a halo, so it takes the accent whole and stays well
+   above the 3:1 a focus indicator needs against the paper. */
+:focus-visible {
+  outline: var(--ring) solid var(--accent);
+  outline-offset: 0;
+}
+
+/* ---------- Type ---------- */
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+.density-app h1 { font-size: 1.5rem; letter-spacing: -0.015em; }
+.density-app h2 { font-size: 1.25rem; }
+.density-app h3 { font-size: 1rem; }
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+
+.meta, .caption {
+  color: var(--ink-muted);
+  font-size: var(--text-tiny);
+}
+
+a {
+  color: inherit;
+}
+
+/* Navigation and control links carry their own affordance. A link inside
+   content never does: it stays underlined. */
+main a:not(.btn):not(.tag-link) {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-muted);
+  text-underline-offset: 2px;
+}
+
+main a:not(.btn):hover {
+  color: var(--accent);
+}
+
+code, pre, .tabular {
+  font-family: var(--mono);
+}
+
+/* Digits that stack in a column read as a column. */
+.tabular, time, td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.prose {
+  max-width: var(--prose);
+  line-height: 1.7;
+}
+
+/* Sections are separated by space before they are separated by a line. */
+.stack > * + * {
+  margin-top: var(--space-6);
+}
+
+.stack-lg > * + * {
+  margin-top: var(--space-12);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+  gap: var(--space-5);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+
+.band {
+  padding: var(--space-16) 0;
+}
+
+.band.alt {
+  background: var(--surface-2);
+}
+
+/* ---------- Controls ---------- */
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, input[type="submit"], input[type="button"], .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--control-gap);
+  height: var(--control-h);
+  padding: 0 var(--control-px);
+  border: var(--border) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-accent);
+  font-size: var(--control-font);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, input[type="submit"]:hover, .btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+button:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+/* A row action is a link, not a third button weight. */
+.btn-link {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn-sm {
+  height: var(--control-h-sm);
+  padding: 0 var(--control-px-sm);
+}
+
+.btn-lg {
+  height: var(--control-h-lg);
+  padding: 0 var(--control-px-lg);
+}
+
+.btn-icon {
+  width: var(--control-h);
+  padding: 0;
+}
+
+.btn svg, button svg {
+  width: var(--icon);
+  height: var(--icon);
+  flex: 0 0 auto;
+}
+
+/* A tab is a word, not a box. A row of filled blocks is the heaviest thing a
+   header can carry, and the bar says "open" with no fill at all. */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* No radius here: a tab draws no edge, and a rounded box would bend the ends
+   of the inset bar below. */
+.tabs button, .tabs a {
+  height: var(--control-h);
+  padding: 0 var(--control-px-sm);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink-muted);
+  font-size: var(--control-font);
+  font-weight: var(--weight-medium);
+}
+
+.tabs button:hover, .tabs a:hover {
+  background: none;
+  color: var(--ink);
+}
+
+/* An inset bar, not a border: a border would move the label by 2px when the
+   tab opens. This is the one place a box-shadow is allowed, and it draws a
+   line, not a depth. */
+.tabs [aria-current], .tabs .is-open {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+/* ---------- Forms ---------- */
+
+label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--ink);
+  font-size: var(--control-font);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+select {
+  display: block;
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--field-px);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--control-font);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--space-16);
+  padding: var(--space-2) var(--field-px);
+  border: var(--border) solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--control-font);
+  resize: vertical;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: var(--accent);
+}
+
+::placeholder {
+  color: var(--ink-muted);
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* A label that wraps its own box is a choice, not a field name: the whole row
+   is the target and the weight stays normal. */
+label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) 0;
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+fieldset {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+}
+
+.field {
+  margin-bottom: var(--space-4);
+  max-width: 30rem;
+}
+
+/* ---------- Surfaces ---------- */
+
+.card {
+  padding: var(--space-6);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.divider {
+  height: var(--border);
+  margin: var(--space-6) 0;
+  border: 0;
+  background: var(--line);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  font-size: var(--text-tiny);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+th {
+  height: var(--control-h-lg);
+  padding: 0 var(--space-2);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+  font-weight: var(--weight-medium);
+  text-align: left;
+}
+
+td {
+  padding: var(--space-2);
+  border-top: var(--border) solid var(--line);
+}
+
+/* ---------- One breakpoint ---------- */
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: var(--space-4);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .band {
+    padding: var(--space-12) 0;
+  }
+}

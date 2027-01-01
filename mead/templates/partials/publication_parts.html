@@ -1,0 +1,52 @@
+{% macro number(publication) %}
+{%- if publication.number %}{{ publication.kind_label }} {{ publication.number }}{% else %}{{ publication.kind_label }}{% endif -%}
+{% endmacro %}
+
+{% macro moment(value) %}{{ value|dateformat("full") }}, {{ value|timeformat("short") }}{% endmacro %}
+
+{% macro event_time(revision) %}
+<time datetime="{{ revision.starts_at.isoformat() }}">{{ moment(revision.starts_at) }}</time>
+{%- if revision.ends_at %} –
+<time datetime="{{ revision.ends_at.isoformat() }}">
+    {%- if revision.ends_at.date() == revision.starts_at.date() %}{{ revision.ends_at|timeformat("short") }}{% else %}{{ moment(revision.ends_at) }}{% endif -%}
+</time>
+{%- endif %}
+{% endmacro %}
+
+{% macro figure(image, lazy=true, language=none) %}
+<figure>
+    <img src="{{ url_for('main.media', filename=image.filename) }}" alt="{{ image.alt|translate(language) }}"
+         width="{{ image.width }}" height="{{ image.height }}" {% if lazy %}loading="lazy"{% endif %}>
+    <figcaption class="caption">
+        {{ image.credit }}{% if image.is_ai_generated %} · <strong>{{ _("Image generated with AI") }}</strong>{% endif %}
+    </figcaption>
+</figure>
+{% endmacro %}
+
+{% macro card(publication) %}
+{% set revision = publication.live %}
+<article class="card publication-card">
+    {% if revision.images %}
+    <img src="{{ url_for('main.media', filename=revision.images[0].filename) }}" alt="" loading="lazy"
+         width="{{ revision.images[0].width }}" height="{{ revision.images[0].height }}">
+    {% if revision.images[0].is_ai_generated %}<p class="caption">{{ _("Image generated with AI") }}</p>{% endif %}
+    {% endif %}
+    <p class="meta">
+        {{ number(publication) }}
+        {% if publication.kind != Kind.EVENT %}· <time datetime="{{ publication.published_at.isoformat() }}">{{ publication.published_at|dateformat("long") }}</time>{% endif %}
+    </p>
+    <h3><a href="{{ publication_url(publication) }}">{{ revision.title|translate }}</a></h3>
+    {% if publication.kind == Kind.EVENT %}
+    <p class="event-facts">{{ event_time(revision) }}<br>{{ revision.location }}</p>
+    {% endif %}
+    <p>{{ revision.content|translate|plain_text|truncate(160) }}</p>
+</article>
+{% endmacro %}
+
+{% macro cards(publications, empty_text) %}
+{% if publications %}
+<div class="grid">{% for publication in publications %}{{ card(publication) }}{% endfor %}</div>
+{% else %}
+<p>{{ empty_text }}</p>
+{% endif %}
+{% endmacro %}

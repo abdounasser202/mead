@@ -1,0 +1,38 @@
+<div class="split">
+    <section>
+        <h2>{{ _("Write to us") }}</h2>
+        <form method="post" action="{{ url_for('main.send_message') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="field">
+                <label for="name">{{ _("Name") }}</label>
+                <input id="name" name="name" maxlength="200" autocomplete="name" required value="{{ request.form.name }}">
+            </div>
+            <div class="field">
+                <label for="email">{{ _("Email address") }}</label>
+                <input id="email" name="email" type="email" maxlength="200" autocomplete="email" required value="{{ request.form.email }}">
+            </div>
+            <div class="field">
+                <label for="message">{{ _("Message") }}</label>
+                <textarea id="message" name="message" rows="6" maxlength="5000" required>{{ request.form.message }}</textarea>
+            </div>
+            <div hidden>
+                <label for="website">Website</label>
+                <input id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="meta">{{ _("We use these details only to reply to you.") }}</p>
+            <button class="btn-accent">{{ _("Send message") }}</button>
+        </form>
+    </section>
+    <section>
+        <h2>{{ _("Contact details") }}</h2>
+        <address>
+            <p><strong>{{ settings.name }}</strong></p>
+            {% if settings.address %}<p class="lines">{{ settings.address }}</p>{% endif %}
+            {% if settings.email %}<p><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>{% endif %}
+            {% if settings.phone %}<p>{{ settings.phone }}</p>{% endif %}
+        </address>
+        {% for member in board if member.email %}
+        <p>{{ member.role|translate }}: {{ member.name }}<br><a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+        {% endfor %}
+    </section>
+</div>

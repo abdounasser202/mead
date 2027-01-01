@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _("Error") }} {{ code }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    {% if settings %}<link rel="stylesheet" href="{{ url_for('main.theme', v=settings.updated_at.timestamp()|int) }}">{% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+
+<body>
+    <main class="container site-main">
+        {% if code == 404 %}
+        <h1>{{ _("This page does not exist") }}</h1>
+        <p>{{ _("The address is wrong, or the page is offline.") }}</p>
+        {% elif code == 403 %}
+        <h1>{{ _("You do not have this right") }}</h1>
+        <p>{{ _("Ask an administrator to change the rights of your account.") }}</p>
+        {% elif code == 413 %}
+        <h1>{{ _("The file is too large") }}</h1>
+        <p>{{ _("Choose a file below 20 MB.") }}</p>
+        {% else %}
+        <h1>{{ _("The form has expired") }}</h1>
+        <p>{{ _("Go back, reload the page and send the form again.") }}</p>
+        {% endif %}
+        <p><a href="{{ url_for('main.home') }}">{{ _("Go to the home page") }}</a></p>
+    </main>
+</body>
+
+</html>

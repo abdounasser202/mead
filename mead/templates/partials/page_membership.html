@@ -1,0 +1,7 @@
+{% set membership_email = settings.membership_email or settings.email %}
+{% if membership_email %}
+<section>
+    <p><a class="btn btn-lg btn-accent" href="mailto:{{ membership_email }}?subject={{ _('Membership request')|urlencode }}">{{ _("Ask for membership by email") }}</a></p>
+    <p class="meta">{{ membership_email }}</p>
+</section>
+{% endif %}

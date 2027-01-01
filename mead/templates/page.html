@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "partials/publication_parts.html" as parts with context %}
+
+{% block title %}{{ revision.title|translate }}{% endblock %}
+{% block description %}{{ revision.content|translate|plain_text|truncate(155) }}{% endblock %}
+{% block head %}{% if is_preview %}<meta name="robots" content="noindex">{% else %}{% include "partials/seo.html" %}{% endif %}{% endblock %}
+
+{% block content %}
+{% include "partials/preview_bar.html" %}
+<div class="stack-lg">
+    <section class="{% if publication.key == PageKey.HOME %}hero{% endif %}">
+        <h1>{{ revision.title|translate }}</h1>
+        <div class="prose{% if publication.key == PageKey.HOME %} lead{% endif %}">{{ revision.content|translate|safe }}</div>
+        {% if revision.external_url %}
+        <p><a href="{{ revision.external_url }}" rel="noopener">{{ _("More information") }}</a></p>
+        {% endif %}
+        {% if actions %}
+        <div class="actions hero-actions">
+            {% for action in actions %}
+            <a class="btn btn-lg {{ 'btn-accent' if loop.first else 'btn-outline' }}" href="{{ publication_url(action) }}">{{ action.live.title|translate }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </section>
+
+    {% if revision.images %}
+    <section class="grid" aria-label="{{ _('Photos') }}">
+        {% for image in revision.images %}{{ parts.figure(image, lazy=not loop.first) }}{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if publication.key in ("home", "about", "events", "news", "membership", "donate", "documents", "contact", "imprint", "privacy") %}
+    {% include "partials/page_" ~ publication.key ~ ".html" %}
+    {% endif %}
+</div>
+{% endblock %}

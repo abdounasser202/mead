@@ -1,0 +1,12 @@
+{# One address holds the 3 languages, and ?lang= gives each of them its own address. #}
+{% set chosen = request.args.get("lang") if request.args.get("lang") in LANGUAGES else none %}
+{% set page_number = request.args.get("page", type=int) %}
+<link rel="canonical" href="{{ publication_url(publication, lang=chosen, page=page_number, _external=true) }}">
+<meta property="og:url" content="{{ publication_url(publication, lang=chosen, page=page_number, _external=true) }}">
+{% for code in LANGUAGES %}
+<link rel="alternate" hreflang="{{ code }}" href="{{ publication_url(publication, lang=code, page=page_number, _external=true) }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ publication_url(publication, page=page_number, _external=true) }}">
+{% if revision.images %}
+<meta property="og:image" content="{{ url_for('main.media', filename=revision.images[0].filename, _external=true) }}">
+{% endif %}

@@ -1,0 +1,111 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% import "partials/publication_parts.html" as parts with context %}
+
+{% block title %}{{ revision.title|translate or _("No title") }}{% endblock %}
+
+{% block content %}
+<p class="meta">{{ parts.number(publication) }}</p>
+<h1>{{ revision.title|translate or _("No title") }}</h1>
+<div class="stack">
+    <p class="actions">{{ ui.status(publication) }}</p>
+
+    {% if publication.working %}
+    <p class="meta">{{ _("Last change by %(name)s on %(date)s", name=revision.updated_by.username, date=revision.updated_at|datetimeformat("short")) }}</p>
+    {% else %}
+    <p class="meta">{{ _("Approved by %(name)s on %(date)s", name=revision.approved_by.username, date=revision.approved_at|datetimeformat("short")) }}</p>
+    {% endif %}
+
+    {% if publication.working and publication.live %}
+    <p class="notice">{{ _("The public still sees the previous version. The text below replaces it after approval.") }}</p>
+    {% endif %}
+    {% if revision.review_note %}
+    <div class="notice"><strong>{{ _("To correct") }}</strong><p class="lines">{{ revision.review_note }}</p></div>
+    {% endif %}
+    {% if missing and current_user.can_write %}
+    <div class="notice">
+        <strong>{{ _("Before you ask for approval") }}</strong>
+        <ul>{% for message in missing %}<li>{{ message }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <div class="actions">
+        {% if current_user.can_write %}
+        {% if publication.working %}
+        <a class="btn" href="{{ url_for('publications.edit', id=publication.id) }}">{{ _("Edit") }}</a>
+        {% if not missing and not revision.is_submitted %}
+        {{ ui.post_button(url_for("publications.submit", id=publication.id), _("Ask for approval"), "btn-accent") }}
+        {% endif %}
+        {% else %}
+        {{ ui.post_button(url_for("publications.new_version", id=publication.id), _("Edit"), "") }}
+        {% endif %}
+        {% endif %}
+        <a class="btn btn-outline" href="{{ url_for('publications.preview', id=publication.id) }}">{{ _("Preview") }}</a>
+        {% if publication.live %}
+        <a class="btn btn-outline" href="{{ publication_url(publication) }}">{{ _("View online") }}</a>
+        {% if current_user.can_approve %}
+        {{ ui.post_button(url_for("publications.withdraw", id=publication.id), _("Take offline"), confirm=_("Take this publication offline? It keeps its number.")) }}
+        {% endif %}
+        {% endif %}
+        {% if publication.can_delete_working and current_user.can_write %}
+        {{ ui.post_button(url_for("publications.delete", id=publication.id), _("Delete draft"), confirm=_("Delete this draft? You cannot undo this.")) }}
+        {% endif %}
+    </div>
+
+    <h2>{{ _("The 3 languages") }}</h2>
+    {% for code, language_name in LANGUAGES.items() %}
+    <section class="card" lang="{{ code }}">
+        <p class="meta">{{ language_name }}</p>
+        <h3>{{ revision.title.get(code) or "–" }}</h3>
+        <div class="prose">{{ (revision.content.get(code) or "–")|safe }}</div>
+        {% for image in revision.images %}
+        <p class="meta">{{ _("Image %(number)s", number=loop.index) }}: {{ image.alt.get(code) or "–" }}</p>
+        {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% if publication.kind == Kind.EVENT %}
+    <dl class="facts">
+        <dt>{{ _("Date") }}</dt><dd>{% if revision.starts_at %}{{ parts.event_time(revision) }}{% else %}–{% endif %}</dd>
+        <dt>{{ _("Place") }}</dt><dd>{{ revision.location or "–" }}</dd>
+    </dl>
+    {% endif %}
+    {% if revision.attachment %}
+    <p><a href="{{ url_for('main.media', filename=revision.attachment, name=revision.attachment_name) }}">{{ revision.attachment_name }}</a></p>
+    {% endif %}
+    {% if revision.external_url %}<p>{{ revision.external_url }}</p>{% endif %}
+    {% if revision.images %}
+    <div class="grid">
+        {% for image in revision.images %}{{ parts.figure(image) }}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if revision.is_submitted and current_user.can_approve %}
+    <section>
+        <h2>{{ _("Your decision") }}</h2>
+        {% if can_review(revision, current_user) %}
+        <div class="split">
+            <form method="post" action="{{ url_for('publications.approve', id=publication.id) }}" class="card">
+                {{ ui.csrf() }}
+                <input type="hidden" name="version" value="{{ revision.version }}">
+                <p>{{ _("The publication becomes public immediately, in the 3 languages.") }}</p>
+                <button class="btn-accent">{{ _("Approve and publish") }}</button>
+            </form>
+            <form method="post" action="{{ url_for('publications.send_back', id=publication.id) }}" class="card">
+                {{ ui.csrf() }}
+                <input type="hidden" name="version" value="{{ revision.version }}">
+                <div class="field">
+                    <label for="note">{{ _("What must the author change?") }}</label>
+                    <textarea id="note" name="note" rows="3" required></textarea>
+                </div>
+                <button class="btn-outline">{{ _("Send back") }}</button>
+            </form>
+        </div>
+        {% else %}
+        <p>{{ _("You wrote or sent this text. Another person must approve it.") }}</p>
+        {% endif %}
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

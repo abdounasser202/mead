@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _("Set up your site") }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+
+<body>
+    <main class="container site-main">
+        <h1>{{ _("Set up your site") }}</h1>
+        {% include "partials/messages.html" %}
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <h2>{{ _("The association") }}</h2>
+            <div class="field">
+                <label for="name">{{ _("Full name") }}</label>
+                <input id="name" name="name" maxlength="200" required value="{{ request.form.name }}">
+            </div>
+            <div class="field">
+                <label for="default_language">{{ _("Default language") }}</label>
+                <select id="default_language" name="default_language">
+                    {% for code, name in LANGUAGES.items() %}
+                    <option value="{{ code }}" {% if code == (request.form.default_language or language) %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+                <p class="meta">{{ _("Visitors see the language of their browser. This language is for the others.") }}</p>
+            </div>
+            <h2>{{ _("Your administrator account") }}</h2>
+            <div class="field">
+                <label for="username">{{ _("Username") }}</label>
+                <input id="username" name="username" maxlength="80" autocomplete="username" required value="{{ request.form.username }}">
+            </div>
+            <div class="field">
+                <label for="email">{{ _("Email address") }}</label>
+                <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required value="{{ request.form.email }}">
+            </div>
+            <div class="field">
+                <label for="password">{{ _("Password") }}</label>
+                <input id="password" name="password" type="password" minlength="10" autocomplete="new-password" required>
+                <p class="meta">{{ _("Use 10 characters or more.") }}</p>
+            </div>
+            <button>{{ _("Create the site") }}</button>
+        </form>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import "partials/publication_parts.html" as parts with context %}
+
+{% block title %}{{ revision.title|translate }}{% endblock %}
+{% block description %}{{ revision.content|translate|plain_text|truncate(155) }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block head %}{% if is_preview %}<meta name="robots" content="noindex">{% else %}{% include "partials/seo.html" %}{% endif %}{% endblock %}
+
+{% block content %}
+{% include "partials/preview_bar.html" %}
+<article class="stack">
+    <header>
+        <p class="meta">
+            {{ parts.number(publication) }}
+            {% if publication.published_at %}
+            · <time datetime="{{ publication.published_at.isoformat() }}">{{ publication.published_at|dateformat("long") }}</time>
+            {% if revision.approved_at and revision.approved_at.date() > publication.published_at.date() %}
+            · {{ _("Updated on %(date)s", date=revision.approved_at|dateformat("long")) }}
+            {% endif %}
+            {% endif %}
+            {% if revision.category %}
+            · <a href="{{ url_for('main.category', slug=revision.category.slug) }}">{{ revision.category.name|translate }}</a>
+            {% endif %}
+        </p>
+        <h1>{{ revision.title|translate }}</h1>
+        {% if publication.kind == Kind.EVENT and revision.starts_at %}
+        <dl class="facts">
+            <dt>{{ _("Date") }}</dt><dd>{{ parts.event_time(revision) }}</dd>
+            <dt>{{ _("Place") }}</dt><dd>{{ revision.location }}</dd>
+        </dl>
+        {% endif %}
+    </header>
+
+    {% if revision.images %}{{ parts.figure(revision.images[0], lazy=false) }}{% endif %}
+
+    <div class="prose">{{ revision.content|translate|safe }}</div>
+
+    {% if revision.attachment %}
+    <p><a class="btn btn-accent" href="{{ url_for('main.media', filename=revision.attachment, name=revision.attachment_name) }}">{{ _("Download the PDF") }}</a></p>
+    {% endif %}
+    {% if revision.external_url %}
+    <p><a href="{{ revision.external_url }}" rel="noopener">{{ _("More information") }}</a></p>
+    {% endif %}
+
+    {% if revision.images|length > 1 %}
+    <section class="grid" aria-label="{{ _('Photos') }}">
+        {% for image in revision.images[1:] %}{{ parts.figure(image) }}{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if revision.tags %}
+    <p class="actions">{% for tag in revision.tags %}<span class="badge">{{ tag.name|translate }}</span>{% endfor %}</p>
+    {% endif %}
+</article>
+{% endblock %}

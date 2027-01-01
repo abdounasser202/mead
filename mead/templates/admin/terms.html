@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% set title = _("Categories") if taxonomy == "categories" else _("Tags") %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="stack">
+    <form method="post">
+        {{ ui.csrf() }}
+        <h2>{{ _("Rename") if term else _("Add") }}</h2>
+        {{ ui.translated_fields("name", _("Name"), term.name if term else {}) }}
+        <div class="actions"><button class="btn-accent">{{ _("Save") }}</button>
+            {% if term %}<a href="{{ url_for('admin.terms', taxonomy=taxonomy) }}">{{ _("Cancel") }}</a>{% endif %}</div>
+    </form>
+    {% if terms %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">{{ _("Name") }}</th><th scope="col">{{ _("Publications") }}</th><th scope="col">{{ _("Actions") }}</th></tr></thead>
+            <tbody>
+                {% for item in terms %}
+                <tr>
+                    <td><a href="{{ url_for('admin.terms', taxonomy=taxonomy, id=item.id) }}">{{ item.name|translate }}</a></td>
+                    <td>{{ item.revisions|map(attribute="publication_id")|unique|list|length }}</td>
+                    <td>{{ ui.post_button(url_for("admin.delete_term", taxonomy=taxonomy, id=item.id), _("Delete"), confirm=_("Delete %(name)s? The publications stay online.", name=item.name|translate)) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

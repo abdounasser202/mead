@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ account.username or _("Add an account") }}{% endblock %}
+
+{% block content %}
+<h1>{{ account.username or _("Add an account") }}</h1>
+<form method="post">
+    {{ ui.csrf() }}
+    {{ ui.field("username", _("Username"), account.username, required=true, maxlength=80, autocomplete="off") }}
+    {{ ui.field("email", _("Email address"), account.email, type="email", required=true, maxlength=120) }}
+    {{ ui.field("password", _("New password (optional)") if account.id else _("Password"), type="password", minlength=10, autocomplete="new-password", hint=_("Use 10 characters or more."), required=not account.id) }}
+    <fieldset>
+        <legend>{{ _("Rights") }}</legend>
+        {{ ui.checkbox("can_write", _("Writes publications and sends them for approval"), account.can_write) }}
+        {{ ui.checkbox("can_approve", _("Approves and publishes the texts of other people"), account.can_approve) }}
+        {{ ui.checkbox("is_admin", _("Administers the site: theme, settings, menu and accounts"), account.is_admin) }}
+        {{ ui.checkbox("is_active", _("The account can sign in"), account.is_active) }}
+    </fieldset>
+    <div class="actions form-actions"><button class="btn-accent">{{ _("Save") }}</button> <a href="{{ url_for('admin.users') }}">{{ _("Cancel") }}</a></div>
+</form>
+{% endblock %}

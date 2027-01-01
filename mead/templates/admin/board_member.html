@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Board member") }}{% endblock %}
+
+{% block content %}
+<h1>{{ member.name or _("Add a person") }}</h1>
+<form method="post" enctype="multipart/form-data">
+    {{ ui.csrf() }}
+    {{ ui.field("name", _("Name"), member.name, required=true, maxlength=200) }}
+    {{ ui.translated_fields("role", _("Function"), member.role) }}
+    {{ ui.field("email", _("Email address (optional)"), member.email, type="email", hint=_("The contact page shows this address.")) }}
+    {{ ui.field("position", _("Position"), member.position or 0, type="number") }}
+    {{ ui.field("photo", _("Photo (optional)"), type="file", accept="image/*", hint=_("Ask the person before you publish a photo.")) }}
+    {% if member.photo %}
+    <img class="theme-image" src="{{ url_for('main.media', filename=member.photo) }}" alt="{{ member.name }}">
+    {{ ui.checkbox("photo_delete", _("Delete the photo")) }}
+    {% endif %}
+    <div class="actions form-actions"><button class="btn-accent">{{ _("Save") }}</button> <a href="{{ url_for('admin.board') }}">{{ _("Cancel") }}</a></div>
+</form>
+{% endblock %}

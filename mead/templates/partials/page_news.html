@@ -1,0 +1,10 @@
+<section aria-label="{{ _('Latest news') }}">
+    {{ parts.cards(news, _("The first news will appear here.")) }}
+    {% if pagination.pages > 1 %}
+    <nav class="actions pagination" aria-label="{{ _('Pages') }}">
+        {% if pagination.has_prev %}<a href="{{ publication_url(publication, page=pagination.prev_num) }}">{{ _("Newer") }}</a>{% endif %}
+        <span>{{ pagination.page }} / {{ pagination.pages }}</span>
+        {% if pagination.has_next %}<a href="{{ publication_url(publication, page=pagination.next_num) }}">{{ _("Older") }}</a>{% endif %}
+    </nav>
+    {% endif %}
+</section>

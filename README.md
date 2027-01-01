@@ -1,48 +1,31 @@
-# Mead: your simplest Flask blog engine
+# Mead: a small Flask CMS for associations
 
-No Javascript, No tracking, No themes, only your words and SQLite !
+Press releases, articles, events, documents and pages, in French, English and
+German. No tracking, no external request, one SQLite file.
 
-![image](docs/blog-home.png)
+![The editor](docs/editor.png)
 
-## Create virtual environment
+- **Approval**: nothing is public before a second person approves it. Nobody
+  approves their own text. To write, to approve and to administer are three
+  separate rights.
+- **Numbers**: each publication gets a number on the day of its approval, such
+  as `20270101-01`. The number never changes and is never used again.
+- **Languages**: the visitor sees the language of the browser. A publication
+  needs its 3 languages before it can be approved.
+- **Configuration**: the theme, the logo, the fonts, the menu, the contact
+  details, the board and the page texts change in the staff area (`/admin`).
+- **Editor**: [Quill](https://quilljs.com) (BSD-3-Clause), served by the site.
+
+## Install
 
 ```
 uv venv
-```
-
-## Activate the virtual environment
-
-### On Linux/macOS:
-
-```
-source .venv/bin/activate
-```
-
-### On Windows:
-
-```
-.venv\Scripts\activate
-```
-
-## Install dependencies
-
-```
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
+cp .env.example .env             # then set SECRET_KEY
 ```
 
-## Update dependencies
-
-```
-uv pip compile requirements.txt --upgrade
-```
-
-## For development, also install development dependencies:
-
-```
-uv pip install pytest pytest-cov ruff
-```
-
-## Running the Blog
+## Run
 
 ```
 export FLASK_APP=app
@@ -51,4 +34,36 @@ uv run flask init-db
 uv run flask run
 ```
 
+Open the site and fill in the setup form. Then create a second account with the
+right to approve, and complete the draft pages.
 
+Without `FLASK_DEBUG=1`, the session cookie needs HTTPS, so you cannot sign in
+over plain HTTP.
+
+**Upgrade from Mead 0.1**: the database structure is new, and there is no
+automatic migration. Keep your old `blog.db`, and start with a new `DB_NAME`.
+
+## Back up
+
+```
+uv run flask backup /path/to/backups
+```
+
+This writes one zip file with the database and the uploaded files. Run it every
+day with cron, and copy the file to another machine. To restore it, unzip it
+into the `instance` folder.
+
+## Develop
+
+```
+uv pip install pytest ruff
+uv run pytest
+```
+
+To change a translation, edit `mead/translations/<language>/LC_MESSAGES/messages.po`,
+then run `pybabel compile -d mead/translations`. After you add a text, run:
+
+```
+pybabel extract -F babel.cfg -k _l -o messages.pot .
+pybabel update -i messages.pot -d mead/translations
+```

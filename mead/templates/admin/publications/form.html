@@ -1,0 +1,126 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ publication.kind_label }}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/quill-2.0.3/quill.snow.css') }}">
+{% endblock %}
+
+{% macro image_fields(prefix, image) %}
+{{ ui.translated_fields(prefix ~ "_alt", _("What the image shows"), image.alt) }}
+{{ ui.field(prefix ~ "_credit", _("Author and licence"), image.credit, hint=_("For example: Photo: Anna Muster, CC BY 4.0")) }}
+{{ ui.checkbox(prefix ~ "_consent", _("The people on the image agreed, or nobody can be recognised"), image.has_consent) }}
+{{ ui.checkbox(prefix ~ "_ai", _("The image is generated with AI"), image.is_ai_generated) }}
+{% endmacro %}
+
+{% block content %}
+<h1>{{ publication.kind_label }}{% if publication.number %} {{ publication.number }}{% endif %}</h1>
+{% if revision.is_submitted %}
+<p class="notice">{{ _("This text waits for approval. If you save a change, you must ask for approval again.") }}</p>
+{% endif %}
+{% if revision.review_note %}
+<div class="notice"><strong>{{ _("To correct") }}</strong><p class="lines">{{ revision.review_note }}</p></div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="stack">
+    {{ ui.csrf() }}
+    {% for code, language_name in LANGUAGES.items() %}
+    <fieldset>
+        <legend>{{ language_name }}</legend>
+        <div class="field field-wide">
+            <label for="title_{{ code }}">{{ _("Title") }}</label>
+            <input id="title_{{ code }}" lang="{{ code }}" name="title_{{ code }}" maxlength="200" value="{{ revision.title.get(code, '') }}">
+        </div>
+        <label for="content_{{ code }}" id="content_{{ code }}_label">{{ _("Text") }}</label>
+        <div class="editor" data-editor>
+            <div class="editor-toolbar" hidden>
+                <button type="button" class="ql-bold" title="{{ _('Bold') }}" aria-label="{{ _('Bold') }}"></button>
+                <button type="button" class="ql-italic" title="{{ _('Italic') }}" aria-label="{{ _('Italic') }}"></button>
+                <button type="button" class="ql-underline" title="{{ _('Underline') }}" aria-label="{{ _('Underline') }}"></button>
+                <button type="button" class="ql-header" value="2" title="{{ _('Heading') }}" aria-label="{{ _('Heading') }}"></button>
+                <button type="button" class="ql-header" value="3" title="{{ _('Small heading') }}" aria-label="{{ _('Small heading') }}"></button>
+                <button type="button" class="ql-list" value="bullet" title="{{ _('List') }}" aria-label="{{ _('List') }}"></button>
+                <button type="button" class="ql-list" value="ordered" title="{{ _('Numbered list') }}" aria-label="{{ _('Numbered list') }}"></button>
+                <button type="button" class="ql-blockquote" title="{{ _('Quote') }}" aria-label="{{ _('Quote') }}"></button>
+                <button type="button" class="ql-link" title="{{ _('Link') }}" aria-label="{{ _('Link') }}"></button>
+                <button type="button" class="ql-clean" title="{{ _('Remove the format') }}" aria-label="{{ _('Remove the format') }}"></button>
+            </div>
+            <textarea id="content_{{ code }}" lang="{{ code }}" name="content_{{ code }}" rows="10">{{ revision.content.get(code, "") }}</textarea>
+        </div>
+    </fieldset>
+    {% endfor %}
+
+    {% if publication.kind == Kind.EVENT %}
+    <fieldset>
+        <legend>{{ _("Date and place") }}</legend>
+        {{ ui.field("starts_at", _("Start"), revision.starts_at.strftime("%Y-%m-%dT%H:%M") if revision.starts_at else "", type="datetime-local") }}
+        {{ ui.field("ends_at", _("End (optional)"), revision.ends_at.strftime("%Y-%m-%dT%H:%M") if revision.ends_at else "", type="datetime-local") }}
+        {{ ui.field("location", _("Place"), revision.location, maxlength=300) }}
+    </fieldset>
+    {% endif %}
+
+    {% if publication.kind == Kind.DOCUMENT %}
+    <fieldset>
+        <legend>{{ _("PDF file") }}</legend>
+        {% if revision.attachment %}<p>{{ revision.attachment_name }}</p>{% endif %}
+        {{ ui.field("attachment", _("Replace the file") if revision.attachment else _("Add a file"), type="file", accept="application/pdf") }}
+    </fieldset>
+    {% endif %}
+
+    <fieldset>
+        <legend>{{ _("Images") }}</legend>
+        <p class="meta">{{ _("Prefer real photos of your events. Use an AI image only as a last resort.") }}</p>
+        {% for image in revision.images %}
+        {% set prefix = "image_" ~ image.id %}
+        <div class="card image-row">
+            <img src="{{ url_for('main.media', filename=image.filename) }}" alt="{{ _('Image %(number)s', number=loop.index) }}" width="{{ image.width }}" height="{{ image.height }}">
+            <div>
+                {{ image_fields(prefix, image) }}
+                {{ ui.checkbox(prefix ~ "_delete", _("Delete this image")) }}
+            </div>
+        </div>
+        {% endfor %}
+        <details {% if not revision.images %}open{% endif %}>
+            <summary>{{ _("Add an image") }}</summary>
+            {{ ui.field("new_image", _("Image file"), type="file", accept="image/*", hint=_("Save the draft to add more images.")) }}
+            {{ image_fields("new_image", {}) }}
+        </details>
+    </fieldset>
+
+    <fieldset>
+        <legend>{{ _("Classification") }}</legend>
+        <div class="field">
+            <label for="category_id">{{ _("Category") }}</label>
+            <select id="category_id" name="category_id">
+                <option value="">{{ _("None") }}</option>
+                {% for category in categories %}
+                <option value="{{ category.id }}" {% if revision.category_id == category.id %}selected{% endif %}>{{ category.name|translate }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        {% if tags %}
+        <p class="meta">{{ _("Tags") }}</p>
+        <div class="actions">
+            {% for tag in tags %}
+            <label><input type="checkbox" name="tags" value="{{ tag.id }}" {% if tag in revision.tags %}checked{% endif %}> {{ tag.name|translate }}</label>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {{ ui.field("external_url", _("Web address for more information (optional)"), revision.external_url, type="url", maxlength=500, placeholder="https://") }}
+    </fieldset>
+
+    <div class="actions form-actions">
+        <button name="save" class="btn-outline">{{ _("Save draft") }}</button>
+        <button name="submit" class="btn-accent">{{ _("Save and ask for approval") }}</button>
+        {% if publication.id %}
+        <a href="{{ url_for('publications.detail', id=publication.id) }}">{{ _("Back to the publication") }}</a>
+        {% endif %}
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/quill-2.0.3/quill.js') }}" defer></script>
+<script src="{{ url_for('static', filename='editor.js') }}" defer></script>
+{% endblock %}

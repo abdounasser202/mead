@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Accounts") }}{% endblock %}
+
+{% block content %}
+{% set rights = {"can_write": _("Writes"), "can_approve": _("Approves"), "is_admin": _("Administers the site")} %}
+<h1>{{ _("Accounts") }}</h1>
+<div class="stack">
+    <p>{{ _("These accounts are for the people who run the site. A person never approves their own text, so you need at least 2 accounts.") }}</p>
+    <p><a class="btn" href="{{ url_for('admin.user') }}">{{ _("Add an account") }}</a></p>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">{{ _("Username") }}</th><th scope="col">{{ _("Email address") }}</th><th scope="col">{{ _("Rights") }}</th><th scope="col">{{ _("Status") }}</th></tr></thead>
+            <tbody>
+                {% for account in users %}
+                <tr>
+                    <td><a href="{{ url_for('admin.user', id=account.id) }}">{{ account.username }}</a></td>
+                    <td>{{ account.email }}</td>
+                    <td>{% for right, label in rights.items() if account[right] %}<span class="badge">{{ label }}</span> {% endfor %}</td>
+                    <td>{{ _("Active") if account.is_active else _("Blocked") }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

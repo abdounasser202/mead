@@ -1,0 +1,12 @@
+<section>
+    <dl class="facts">
+        <dt>{{ _("Association") }}</dt><dd>{{ settings.name }}</dd>
+        {% if settings.address %}<dt>{{ _("Address") }}</dt><dd class="lines">{{ settings.address }}</dd>{% endif %}
+        {% if settings.representatives %}<dt>{{ _("Represented by") }}</dt><dd class="lines">{{ settings.representatives }}</dd>{% endif %}
+        {% if settings.email %}<dt>{{ _("Email address") }}</dt><dd><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></dd>{% endif %}
+        {% if settings.phone %}<dt>{{ _("Phone") }}</dt><dd>{{ settings.phone }}</dd>{% endif %}
+        {% if settings.register_court %}<dt>{{ _("Register court") }}</dt><dd>{{ settings.register_court }}</dd>{% endif %}
+        {% if settings.register_number %}<dt>{{ _("Register number") }}</dt><dd>{{ settings.register_number }}</dd>{% endif %}
+        {% if settings.vat_id %}<dt>{{ _("VAT ID") }}</dt><dd>{{ settings.vat_id }}</dd>{% endif %}
+    </dl>
+</section>

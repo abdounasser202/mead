@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "partials/publication_parts.html" as parts with context %}
+
+{% block title %}{{ category.name|translate }}{% endblock %}
+
+{% block content %}
+<h1>{{ category.name|translate }}</h1>
+{{ parts.cards(publications, _("Nothing is published in this category yet.")) }}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% if settings.iban %}
+<section>
+    <h2>{{ _("Bank details") }}</h2>
+    <dl class="facts">
+        <dt>{{ _("Account holder") }}</dt><dd>{{ settings.bank_holder or settings.name }}</dd>
+        <dt>IBAN</dt><dd class="tabular">{{ settings.iban|batch(4)|map("join")|join(" ") }}</dd>
+        {% if settings.bic %}<dt>BIC</dt><dd class="tabular">{{ settings.bic }}</dd>{% endif %}
+        {% if settings.bank_name %}<dt>{{ _("Bank") }}</dt><dd>{{ settings.bank_name }}</dd>{% endif %}
+    </dl>
+</section>
+{% endif %}

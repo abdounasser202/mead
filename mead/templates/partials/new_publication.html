@@ -1,0 +1,5 @@
+<div class="actions">
+    {% for kind, label in KIND_LABELS.items() %}
+    <a class="btn btn-outline" href="{{ url_for('publications.new', kind=kind.value) }}">{{ label }}</a>
+    {% endfor %}
+</div>

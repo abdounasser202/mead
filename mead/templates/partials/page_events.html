@@ -1,0 +1,10 @@
+<section>
+    <h2>{{ _("Next events") }}</h2>
+    {{ parts.cards(events, _("No event is planned at the moment.")) }}
+</section>
+{% if past_events %}
+<section>
+    <h2>{{ _("Past events") }}</h2>
+    {{ parts.cards(past_events, "") }}
+</section>
+{% endif %}

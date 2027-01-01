@@ -1,0 +1,7 @@
+{% set privacy_email = settings.privacy_email or settings.email %}
+<section>
+    <h2>{{ _("Data protection contact") }}</h2>
+    <p class="lines">{{ settings.name }}
+{{ settings.address }}</p>
+    {% if privacy_email %}<p><a href="mailto:{{ privacy_email }}">{{ privacy_email }}</a></p>{% endif %}
+</section>

@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Theme") }}{% endblock %}
+
+{% macro upload(name, label, accept, hint=none) %}
+{% set filename = site[name] %}
+{{ ui.field(name, label, type="file", accept=accept, hint=hint) }}
+{% if filename %}
+{% if not filename.endswith(".woff2") %}<img class="theme-image" src="{{ url_for('main.media', filename=filename) }}" alt="{{ label }}">{% endif %}
+{{ ui.checkbox(name ~ "_delete", _("Delete the current file")) }}
+{% endif %}
+{% endmacro %}
+
+{% macro font(name, label) %}
+<div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <select id="{{ name }}" name="{{ name }}">
+        {% for value, font_label in font_labels.items() %}
+        <option value="{{ value }}" {% if value == site[name] %}selected{% endif %}>{{ font_label }}</option>
+        {% endfor %}
+    </select>
+</div>
+{{ upload(name ~ "_file", _("Font file (WOFF2)"), ".woff2") }}
+{% endmacro %}
+
+{% block content %}
+<h1>{{ _("Theme") }}</h1>
+<form method="post" enctype="multipart/form-data" class="stack">
+    {{ ui.csrf() }}
+    <fieldset>
+        <legend>{{ _("Logo") }}</legend>
+        {{ upload("logo", _("Logo"), ".svg,image/*", _("An SVG file stays sharp at every size.")) }}
+        {{ upload("favicon", _("Browser tab icon"), ".svg,image/*", _("Without an icon, the site uses the logo.")) }}
+    </fieldset>
+    <fieldset>
+        <legend>{{ _("Colours") }}</legend>
+        {{ ui.field("color_primary", _("Main colour: buttons and links"), site.color_primary, type="color") }}
+        {{ ui.field("color_secondary", _("Second colour: decorative lines"), site.color_secondary, type="color") }}
+        {{ ui.field("color_text", _("Text"), site.color_text, type="color") }}
+        {{ ui.field("color_background", _("Background"), site.color_background, type="color") }}
+        <p class="meta">{{ _("The site refuses colours that are hard to read (WCAG AA).") }}</p>
+    </fieldset>
+    <fieldset>
+        <legend>{{ _("Fonts") }}</legend>
+        {{ font("heading_font", _("Headings")) }}
+        {{ font("body_font", _("Text")) }}
+        <p class="meta">{{ _("The site itself serves the font files. No visitor data goes to another company.") }}</p>
+    </fieldset>
+    <div class="actions form-actions"><button class="btn-accent">{{ _("Save theme") }}</button></div>
+</form>
+{% endblock %}

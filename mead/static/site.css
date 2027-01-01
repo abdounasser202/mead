@@ -1,0 +1,190 @@
+/* Product components on top of base.css. The reasons are in docs/design.md.
+   The four colours and the fonts come from /theme.css, which the staff edits. */
+
+/* A component rule such as textarea { display: block } must not show a hidden element. */
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: var(--heading, var(--sans)); }
+
+/* ---------- Site frame ---------- */
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  top: -100px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip-link:focus { top: var(--space-2); }
+
+.site-header {
+  border-top: var(--space-1) solid var(--secondary, var(--ink));
+  border-bottom: var(--border) solid var(--line);
+}
+
+.site-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-name img { height: var(--space-12); width: auto; }
+
+.site-menu, .languages, .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.languages { gap: 0 var(--space-3); }
+
+.site-menu a, .languages a, .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  color: var(--ink-soft);
+  font-size: var(--control-font);
+  text-decoration: none;
+}
+
+.site-menu a { font-weight: var(--weight-medium); }
+
+.site-menu a:hover, .languages a:hover, .footer-links a:hover { color: var(--accent); }
+
+.site-menu [aria-current], .languages [aria-current] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.site-main { padding-block: var(--space-8) var(--space-16); }
+
+.site-footer {
+  padding-block: var(--space-8);
+  border-top: var(--border) solid var(--line);
+  background: var(--surface-2);
+}
+
+/* ---------- Content ---------- */
+
+.btn-accent { border-color: var(--accent); background: var(--accent); }
+.btn-accent:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn.btn-outline:hover, button.btn-outline:hover { border-color: var(--ink); background: var(--surface-2); color: var(--ink); }
+
+.hero { padding-block: var(--space-8); }
+.hero-actions { margin-top: var(--space-6); }
+
+.prose h2, .prose h3 { margin-top: var(--space-6); }
+.prose a { color: var(--accent); }
+
+.prose blockquote {
+  margin: var(--space-4) 0;
+  padding-inline-start: var(--space-4);
+  box-shadow: inset 3px 0 0 var(--secondary);
+}
+
+.publication-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: var(--space-3);
+}
+
+.event-facts { color: var(--ink); font-weight: var(--weight-medium); }
+
+/* A single card keeps its width instead of filling the row. */
+.grid { grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 100%), 1fr)); }
+
+figure, dl { margin: 0; }
+article > figure { max-width: var(--prose); }
+figure img { display: block; }
+figcaption { margin-top: var(--space-2); }
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: var(--space-2) var(--space-4);
+}
+
+.facts dt { color: var(--ink-muted); }
+.facts dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+
+.plain-list { margin: 0; padding: 0; list-style: none; }
+.plain-list > * + * { margin-top: var(--space-4); }
+.list-title { font-size: 1.125rem; }
+
+.member img {
+  width: var(--space-24);
+  height: var(--space-24);
+  object-fit: cover;
+  margin-bottom: var(--space-3);
+}
+
+.lines { white-space: pre-line; }
+address { font-style: normal; }
+
+.notice {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--ink);
+}
+
+/* The error is the one semantic colour outside the theme. */
+.notice-error { box-shadow: inset 3px 0 0 #b42318; }
+
+/* ---------- Staff area ---------- */
+
+fieldset { min-width: 0; padding: var(--space-4); }
+.field-wide { max-width: none; }
+.field .meta { margin-top: var(--space-1); }
+.select-inline { width: auto !important; }
+.actions label { margin: 0; }
+.badge-live { border-color: var(--accent); color: var(--accent); }
+.badge-waiting { border-color: var(--ink); color: var(--ink); }
+input[type="color"] { max-width: var(--space-24); padding: var(--space-1) !important; }
+.theme-image { display: block; max-height: var(--space-24); margin-bottom: var(--space-2); }
+.form-actions { margin-top: var(--space-4); }
+
+.translated {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 var(--space-4);
+}
+
+.image-row {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.image-row img { max-width: 240px; }
+
+@media (min-width: 720px) {
+  .image-row { grid-template-columns: 240px 1fr; }
+}
+
+/* ---------- Editor: Quill keeps its own control geometry ---------- */
+
+.editor .ql-container { font-family: var(--sans); font-size: 1rem; }
+.editor .ql-editor { min-height: 12rem; line-height: 1.7; }
+.editor .ql-toolbar button { border: 0; background: none; }
+
+.editor .ql-toolbar button:focus-visible, .editor .ql-editor:focus-visible {
+  outline: 2px solid var(--accent);
+}

@@ -1,56 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ language }}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ settings.blog_name }}{% endblock %}</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="{% block description %}{{ settings.blog_description }}{% endblock %}">
-    {% block meta %}{% endblock %}
-    <!-- Open Graph -->
-    <meta property="og:title" content="{% block og_title %}{{ settings.blog_name }}{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}{{ settings.blog_description }}{% endblock %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} – {{ settings.name }}</title>
+    <meta name="description" content="{% block description %}{{ settings.description|translate|truncate(155) }}{% endblock %}">
+    {% block head %}{% endblock %}
+    <meta property="og:title" content="{{ self.title()|trim }}">
+    <meta property="og:description" content="{{ self.description()|trim }}">
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
-    <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="#">
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+    <meta property="og:site_name" content="{{ settings.name }}">
+    {% if settings.favicon or settings.logo %}
+    <link rel="icon" href="{{ url_for('main.media', filename=settings.favicon or settings.logo) }}">
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('main.theme', v=settings.updated_at.timestamp()|int) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
 </head>
 
 <body>
-    <h1>{{ settings.blog_name }}</h1>
-    <header>
-        <nav>
-            <a href="{{ url_for('main.home') }}">Home</a>
-            <a href="{{ url_for('blog.post', slug='now') }}">Now</a>
-            <a href="{{ url_for('blog.post', slug='projects') }}">Projects</a>
-            <a href="{{ url_for('blog.index') }}">Blog</a>
-            {% if current_user.is_authenticated and current_user.role == 'admin' %}
-            <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
-            <a href="{{ url_for('main.logout') }}">Logout</a>
-            {% else %}
-            <a href="{{ url_for('main.login') }}">Login</a>
-            {% endif %}
+    <a class="skip-link" href="#content">{{ _("Skip to content") }}</a>
+    <header class="site-header">
+        <div class="container site-header-row">
+            <a class="site-name" href="{{ url_for('main.home') }}">
+                {% if settings.logo %}
+                <img src="{{ url_for('main.media', filename=settings.logo) }}" alt="" height="48">
+                {% endif %}
+                <span>{{ settings.name }}</span>
+            </a>
+            <nav class="languages" aria-label="{{ _('Language') }}">
+                {% for code, name in LANGUAGES.items() %}
+                <a href="?lang={{ code }}" lang="{{ code }}" hreflang="{{ code }}" aria-label="{{ name }}"
+                   {% if code == language %}aria-current="true"{% endif %}>{{ code|upper }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+        {% if header_pages %}
+        <nav class="container site-menu" aria-label="{{ _('Main menu') }}">
+            {% for page in header_pages %}
+            <a href="{{ publication_url(page) }}"
+               {% if publication is defined and publication.id == page.id %}aria-current="page"{% endif %}>{{ page.live.title|translate }}</a>
+            {% endfor %}
         </nav>
+        {% endif %}
     </header>
 
-    <main>
-        {% with messages = get_flashed_messages() %}
-        {% if messages %}
-        {% for message in messages %}
-        <div class="alert">{{ message }}</div>
-        {% endfor %}
-        {% endif %}
-        {% endwith %}
-
+    <main id="content" class="container site-main">
+        {% include "partials/messages.html" %}
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <p>&copy;
-            <script>document.write(new Date().getFullYear())</script> - {{ settings.blog_name }} - Made with Mead
-        </p>
+    <footer class="site-footer">
+        <div class="container stack">
+            <nav class="footer-links" aria-label="{{ _('Footer') }}">
+                {% for page in footer_pages %}
+                <a href="{{ publication_url(page) }}">{{ page.live.title|translate }}</a>
+                {% endfor %}
+                {% for network, link in settings.social_links.items() %}
+                <a href="{{ link }}" rel="noopener me">{{ network }}</a>
+                {% endfor %}
+            </nav>
+            <p class="meta">
+                © {{ current_year }} {{ settings.name }} ·
+                <a href="{{ url_for('admin.dashboard') }}" rel="nofollow">{{ _("Staff area") }}</a>
+            </p>
+        </div>
     </footer>
 </body>
 

@@ -1,5 +1,6 @@
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -7,5 +8,7 @@ load_dotenv()
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.environ.get('DB_NAME', 'blog.db')}"
-    UPLOAD_FOLDER = "static/uploads"
-    ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif"}
+    MAX_CONTENT_LENGTH = 20 * 1024 * 1024
+    # Production runs on HTTPS. Debug mode runs on plain HTTP.
+    SESSION_COOKIE_SECURE = os.environ.get("FLASK_DEBUG", "0") in ("", "0", "false")
+    SESSION_COOKIE_SAMESITE = "Lax"

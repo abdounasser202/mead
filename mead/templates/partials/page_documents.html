@@ -1,0 +1,15 @@
+<section aria-label="{{ _('Documents') }}">
+    {% if documents %}
+    <ul class="plain-list">
+        {% for document in documents %}
+        <li class="card">
+            <p class="meta">{{ parts.number(document) }} · {{ document.live.approved_at|dateformat("long") }}</p>
+            <h2 class="list-title"><a href="{{ publication_url(document) }}">{{ document.live.title|translate }}</a></h2>
+            <p><a href="{{ url_for('main.media', filename=document.live.attachment, name=document.live.attachment_name) }}">{{ _("Download the PDF") }}</a></p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>{{ _("The first documents will appear here.") }}</p>
+    {% endif %}
+</section>

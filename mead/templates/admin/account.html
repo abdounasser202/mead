@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Change your password") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("Change your password") }}</h1>
+<form method="post">
+    {{ ui.csrf() }}
+    {{ ui.field("current_password", _("Current password"), type="password", required=true, autocomplete="current-password") }}
+    {{ ui.field("new_password", _("New password"), type="password", required=true, minlength=10, autocomplete="new-password", hint=_("Use 10 characters or more.")) }}
+    <button class="btn-accent">{{ _("Change password") }}</button>
+</form>
+{% endblock %}
