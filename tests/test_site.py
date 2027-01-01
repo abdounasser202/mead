@@ -356,6 +356,15 @@ def test_settings_theme_menu_board_and_terms(app, sign_in):
     assert "Ada" in admin.get("/admin/board").text
 
 
+def test_the_password_is_required_only_for_a_new_account(sign_in):
+    def password_field(path):
+        page = sign_in("admin").get(path).text
+        return re.search(r'<input id="password".*?>', page, re.DOTALL)[0]
+
+    assert "required" in password_field("/admin/users/new")
+    assert "required" not in password_field("/admin/users/1")
+
+
 def test_a_blocked_account_loses_access(app, sign_in):
     writer = sign_in("writer")
     with app.app_context():

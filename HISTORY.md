@@ -24,3 +24,7 @@
 ## 2027-01-01 (v1.1.1)
 
 - A long word or a line to fill in no longer makes a page wider than a phone.
+
+## 2027-01-01 (v1.1.2)
+
+- An administrator can change the rights of an account without a new password.

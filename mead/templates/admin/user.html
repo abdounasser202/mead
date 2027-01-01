@@ -9,7 +9,7 @@
     {{ ui.csrf() }}
     {{ ui.field("username", _("Username"), account.username, required=true, maxlength=80, autocomplete="off") }}
     {{ ui.field("email", _("Email address"), account.email, type="email", required=true, maxlength=120) }}
-    {{ ui.field("password", _("New password (optional)") if account.id else _("Password"), type="password", minlength=10, autocomplete="new-password", hint=_("Use 10 characters or more."), required=not account.id) }}
+    {{ ui.field("password", _("New password (optional)") if account.id else _("Password"), type="password", minlength=10, autocomplete="new-password", hint=_("Use 10 characters or more."), required=none if account.id else true) }}
     <fieldset>
         <legend>{{ _("Rights") }}</legend>
         {{ ui.checkbox("can_write", _("Writes publications and sends them for approval"), account.can_write) }}
