@@ -1,0 +1,6 @@
+{# Off screen, not hidden: a robot skips a hidden field. #}
+<div class="trap" aria-hidden="true">
+    {% for field in TRAP_FIELDS %}
+    <input type="text" name="{{ field }}" tabindex="-1" autocomplete="off">
+    {% endfor %}
+</div>

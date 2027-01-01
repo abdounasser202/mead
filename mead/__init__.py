@@ -4,7 +4,7 @@ from flask_login import LoginManager
 from flask_wtf.csrf import CSRFError, CSRFProtect
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from mead.antispam import limiter
+from mead.antispam import TRAP_FIELDS, Reason, count_blocked, limiter
 from mead.cli import backup_command, init_db_command
 from mead.i18n import get_settings, remember_language, select_language, translate
 from mead.models import (
@@ -68,6 +68,7 @@ def create_app(config=None, instance_path=None):
         Kind=Kind,
         MenuLocation=MenuLocation,
         PageKey=PageKey,
+        TRAP_FIELDS=TRAP_FIELDS,
         can_review=can_review,
         publication_url=publication_url,
     )
@@ -106,9 +107,14 @@ def create_app(config=None, instance_path=None):
     @app.errorhandler(403)
     @app.errorhandler(404)
     @app.errorhandler(413)
-    @app.errorhandler(429)
     def show_error(error):
         return render_template("error.html", code=error.code), error.code
+
+    @app.errorhandler(429)
+    def refuse_flood(error):
+        form_name = "login" if request.endpoint == "main.login" else "contact"
+        count_blocked(form_name, Reason.TOO_MANY)
+        return show_error(error)
 
     app.register_blueprint(main)
     app.register_blueprint(admin)

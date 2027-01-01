@@ -4,6 +4,7 @@ flask-login>=0.6.3
 flask-wtf>=1.2.1
 flask-babel>=4.0.0
 flask-limiter>=3.8
+email-validator>=2.0.0
 nh3>=0.2.18
 python-slugify>=8.0.1
 pillow>=10.1.0

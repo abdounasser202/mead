@@ -19,6 +19,11 @@ h1, h2, h3 { font-family: var(--heading, var(--sans)); }
 
 .skip-link:focus { top: var(--space-2); }
 
+.trap {
+  position: absolute;
+  inset-inline-start: -10000px;
+}
+
 .site-header {
   border-top: var(--space-1) solid var(--secondary, var(--ink));
   border-bottom: var(--border) solid var(--line);

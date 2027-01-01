@@ -1,9 +1,12 @@
+from datetime import timedelta
+
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 from flask_login import current_user, login_required
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import generate_password_hash
 
+from mead.antispam import REASON_LABELS
 from mead.i18n import (
     default_language,
     get_settings,
@@ -12,6 +15,8 @@ from mead.i18n import (
 )
 from mead.models import (
     LANGUAGES,
+    BlockedCount,
+    BlockedTerm,
     BoardMember,
     Category,
     ContactMessage,
@@ -22,6 +27,7 @@ from mead.models import (
     Tag,
     User,
     db,
+    local_now,
 )
 from mead.publications import is_web_address, unique_slug
 from mead.theme import CUSTOM_FONT, FONT_LABELS, color_errors
@@ -369,3 +375,51 @@ def delete_message(id):
     db.session.commit()
     flash(_("Message deleted."), "success")
     return redirect(url_for("admin.messages"))
+
+
+@admin.route("/robots", methods=["GET", "POST"])
+@requires("is_admin")
+def robots():
+    """Show what the forms refused, and edit the blocked words and domains."""
+    if request.method == "POST":
+        text = request.form.get("text", "").strip().lower().lstrip("@")[:100]
+        if text and not BlockedTerm.query.filter_by(text=text).first():
+            db.session.add(BlockedTerm(text=text))
+            db.session.commit()
+        flash(_("Saved."), "success")
+        return redirect(url_for("admin.robots"))
+
+    today = local_now().date()
+
+    def total_since(days):
+        is_recent = BlockedCount.day > today - timedelta(days=days)
+        return db.func.sum(db.case((is_recent, BlockedCount.count), else_=0))
+
+    counts = (
+        db.session.query(
+            BlockedCount.form_name,
+            BlockedCount.reason,
+            total_since(1).label("today"),
+            total_since(7).label("week"),
+            total_since(30).label("month"),
+        )
+        .filter(BlockedCount.day > today - timedelta(days=30))
+        .group_by(BlockedCount.form_name, BlockedCount.reason)
+        .order_by(db.desc("month"))
+        .all()
+    )
+    return render_template(
+        "admin/robots.html",
+        counts=counts,
+        reason_labels=REASON_LABELS,
+        terms=BlockedTerm.query.order_by(BlockedTerm.text).all(),
+    )
+
+
+@admin.route("/robots/<int:id>/delete", methods=["POST"])
+@requires("is_admin")
+def delete_blocked_term(id):
+    db.session.delete(db.get_or_404(BlockedTerm, id))
+    db.session.commit()
+    flash(_("Deleted."), "success")
+    return redirect(url_for("admin.robots"))

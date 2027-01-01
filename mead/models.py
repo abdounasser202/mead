@@ -251,3 +251,19 @@ class ContactMessage(db.Model):
     email = db.Column(db.String(200), nullable=False)
     message = db.Column(db.Text, nullable=False)
     created_at = db.Column(db.DateTime, nullable=False, default=local_now)
+
+
+class BlockedTerm(db.Model):
+    """A word or an email domain that the contact form refuses."""
+
+    id = db.Column(db.Integer, primary_key=True)
+    text = db.Column(db.String(100), unique=True, nullable=False)
+
+
+class BlockedCount(db.Model):
+    """How many tries a form refused on one day, for one reason."""
+
+    day = db.Column(db.Date, primary_key=True)
+    form_name = db.Column(db.String(20), primary_key=True)
+    reason = db.Column(db.String(20), primary_key=True)
+    count = db.Column(db.Integer, nullable=False)

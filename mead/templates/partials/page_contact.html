@@ -16,10 +16,7 @@
                 <label for="message">{{ _("Message") }}</label>
                 <textarea id="message" name="message" rows="6" maxlength="5000" required>{{ request.form.message }}</textarea>
             </div>
-            <div hidden>
-                <label for="website">Website</label>
-                <input id="website" name="website" tabindex="-1" autocomplete="off">
-            </div>
+            {% include "partials/trap.html" %}
             <p class="meta">{{ _("We use these details only to reply to you.") }}</p>
             <button class="btn-accent">{{ _("Send message") }}</button>
         </form>

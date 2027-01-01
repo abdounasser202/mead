@@ -15,9 +15,10 @@ German. No tracking, no external request, one SQLite file.
   needs its 3 languages before it can be approved.
 - **Configuration**: the theme, the logo, the fonts, the menu, the contact
   details, the board and the page texts change in the staff area (`/admin`).
-- **Robots**: the contact form has a trap field, a minimum time, a limit of 2 web
-  addresses and a limit of 5 messages per hour for each visitor. The sign-in page
-  accepts 10 wrong passwords in 15 minutes.
+- **Robots**: both public forms have trap fields and a limit for each visitor
+  (3 messages per hour and 20 per day, 10 wrong passwords in 15 minutes). The
+  contact form also checks the time, the web addresses and the email address.
+  `/admin/robots` shows the counts and holds the blocked words and domains.
 - **Editor**: [Quill](https://quilljs.com) (BSD-3-Clause), served by the site.
 
 ## Install
@@ -46,6 +47,9 @@ over plain HTTP.
 
 Behind a proxy such as nginx or Traefik, set `PROXY_COUNT=1` in `.env`. Without
 it, all visitors share one address, and the limits against robots block everyone.
+
+**Update**: after each update, run `uv run flask init-db` again. It adds the new
+tables and keeps your data.
 
 **Upgrade from Mead 0.1**: the database structure is new, and there is no
 automatic migration. Keep your old `blog.db`, and start with a new `DB_NAME`.

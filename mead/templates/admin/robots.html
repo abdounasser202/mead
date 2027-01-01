@@ -1,0 +1,55 @@
+{% extends "admin/base.html" %}
+{% import "admin/macros.html" as ui with context %}
+
+{% block title %}{{ _("Robots") }}{% endblock %}
+
+{% block content %}
+<h1>{{ _("Robots") }}</h1>
+<div class="stack-lg">
+    <section>
+        <h2>{{ _("Blocked tries") }}</h2>
+        {% if counts %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">{{ _("Form") }}</th><th scope="col">{{ _("Reason") }}</th><th scope="col">{{ _("Today") }}</th><th scope="col">{{ _("7 days") }}</th><th scope="col">{{ _("30 days") }}</th></tr></thead>
+                <tbody>
+                    {% for row in counts %}
+                    <tr>
+                        <td>{{ _("Sign in") if row.form_name == "login" else _("Contact") }}</td>
+                        <td>{{ reason_labels[row.reason] }}</td>
+                        <td>{{ row.today }}</td><td>{{ row.week }}</td><td>{{ row.month }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>{{ _("No robot was blocked in the last 30 days.") }}</p>
+        {% endif %}
+        <p class="meta">{{ _("The site only counts. It keeps no address and no text of a blocked message.") }}</p>
+    </section>
+    <section>
+        <h2>{{ _("Blocked words and domains") }}</h2>
+        <form method="post">
+            {{ ui.csrf() }}
+            {{ ui.field("text", _("Word or email domain"), required=true, maxlength=100, hint=_("For example: casino, or spam.example")) }}
+            <button class="btn-accent">{{ _("Block") }}</button>
+        </form>
+        {% if terms %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th scope="col">{{ _("Word or email domain") }}</th><th scope="col">{{ _("Actions") }}</th></tr></thead>
+                <tbody>
+                    {% for term in terms %}
+                    <tr>
+                        <td>{{ term.text }}</td>
+                        <td>{{ ui.post_button(url_for("admin.delete_blocked_term", id=term.id), _("Delete")) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

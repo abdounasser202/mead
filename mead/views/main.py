@@ -18,9 +18,12 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from mead.antispam import (
     LOGIN_LIMIT,
     MESSAGE_LIMIT,
+    Reason,
+    count_blocked,
+    find_robot_sign,
     form_token,
+    is_trapped,
     limiter,
-    spam_error,
 )
 from mead.i18n import get_settings
 from mead.models import (
@@ -192,19 +195,22 @@ def send_message():
     name = request.form.get("name", "").strip()
     email = request.form.get("email", "").strip()
     message = request.form.get("message", "").strip()
-    is_valid = 0 < len(name) <= 200 and "@" in email[:200] and 0 < len(message) <= 5000
-    error = (
-        spam_error(request.form.get("form_token", ""), message)
-        if is_valid
-        else _("Enter your name, a valid email address and a message.")
-    )
-    if error:
-        flash(error, "error")
+    if not (0 < len(name) <= 200 and "@" in email and 0 < len(message) <= 5000):
+        flash(_("Enter your name, a valid email address and a message."), "error")
         return render_publication(publication, publication.live), 400
-    # People do not see this field. Only a spam robot fills it in.
-    if not request.form.get("website"):
-        db.session.add(ContactMessage(name=name, email=email[:200], message=message))
-        db.session.commit()
+    if is_trapped(request.form):
+        # The robot believes that it succeeded, so it does not adapt.
+        count_blocked("contact", Reason.TRAP)
+        flash(_("Message sent. We will reply by email."), "success")
+        return redirect(publication_url(publication))
+    sign = find_robot_sign(request.form.get("form_token", ""), name, email, message)
+    if sign:
+        reason, text = sign
+        count_blocked("contact", reason)
+        flash(text, "error")
+        return render_publication(publication, publication.live), 400
+    db.session.add(ContactMessage(name=name, email=email[:200], message=message))
+    db.session.commit()
     flash(_("Message sent. We will reply by email."), "success")
     return redirect(publication_url(publication))
 
@@ -248,7 +254,10 @@ def is_local_path(target):
     deduct_when=lambda response: response.status_code != 302,
 )
 def login():
-    if request.method == "POST":
+    if request.method == "POST" and is_trapped(request.form):
+        count_blocked("login", Reason.TRAP)
+        flash(_("The username or the password is wrong. Try again."), "error")
+    elif request.method == "POST":
         user = User.query.filter_by(username=request.form.get("username")).first()
         password = request.form.get("password", "")
         if user and check_password_hash(user.password, password) and login_user(user):

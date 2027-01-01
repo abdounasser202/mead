@@ -7,6 +7,7 @@
 <h1>{{ _("Sign in") }}</h1>
 <form method="post">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% include "partials/trap.html" %}
     <div class="field">
         <label for="username">{{ _("Username") }}</label>
         <input id="username" name="username" autocomplete="username" required value="{{ request.form.username }}">

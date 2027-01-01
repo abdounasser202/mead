@@ -1,3 +1,4 @@
+import dns.resolver
 import pytest
 from werkzeug.security import generate_password_hash
 
@@ -55,3 +56,13 @@ def sign_in(app):
         return client
 
     return sign_in
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Answer the DNS questions of the email check without a network."""
+
+    def resolve(_resolver, _domain, _type="A", **_options):
+        raise dns.resolver.NoNameservers
+
+    monkeypatch.setattr(dns.resolver.Resolver, "resolve", resolve)

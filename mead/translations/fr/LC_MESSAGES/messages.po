@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 18:29+0100\n"
+"POT-Creation-Date: 2027-01-01 18:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -18,6 +18,34 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: mead/antispam.py
+msgid "Trap field filled in"
+msgstr "Champ piège rempli"
+
+#: mead/antispam.py
+msgid "Sent too fast"
+msgstr "Envoi trop rapide"
+
+#: mead/antispam.py
+msgid "Form not opened first"
+msgstr "Formulaire jamais ouvert"
+
+#: mead/antispam.py
+msgid "False or disposable email address"
+msgstr "Adresse e-mail fausse ou jetable"
+
+#: mead/antispam.py
+msgid "Too many web addresses"
+msgstr "Trop d'adresses web"
+
+#: mead/antispam.py
+msgid "Blocked word or domain"
+msgstr "Mot ou domaine bloqué"
+
+#: mead/antispam.py mead/templates/error.html
+msgid "Too many tries"
+msgstr "Trop d'essais"
 
 #: mead/antispam.py
 msgid "The form has expired. Send it again."
@@ -30,6 +58,18 @@ msgstr "C'était très rapide. Attendez quelques secondes, puis renvoyez le mess
 #: mead/antispam.py
 msgid "Your message has too many web addresses. Keep 2 or fewer."
 msgstr "Votre message contient trop d'adresses web. Gardez-en 2 au maximum."
+
+#: mead/antispam.py
+msgid "We cannot accept this message here. Write to us by email."
+msgstr "Nous ne pouvons pas accepter ce message ici. Écrivez-nous par e-mail."
+
+#: mead/antispam.py
+msgid "Use your usual email address, so we can reply."
+msgstr "Utilisez votre adresse e-mail habituelle, pour que nous puissions répondre."
+
+#: mead/antispam.py
+msgid "This email address does not work. Check the spelling."
+msgstr "Cette adresse e-mail ne fonctionne pas. Vérifiez l'orthographe."
 
 #: mead/models.py
 msgid "Press release"
@@ -218,12 +258,8 @@ msgid "Choose a file below 20 MB."
 msgstr "Choisissez un fichier de moins de 20 Mo."
 
 #: mead/templates/error.html
-msgid "Too many tries"
-msgstr "Trop d'essais"
-
-#: mead/templates/error.html
-msgid "Wait an hour, then try again."
-msgstr "Attendez une heure, puis réessayez."
+msgid "Wait a little, then try again. You can also write to us by email."
+msgstr "Attendez un peu, puis réessayez. Vous pouvez aussi nous écrire par e-mail."
 
 #: mead/templates/error.html
 msgid "The form has expired"
@@ -237,7 +273,7 @@ msgstr "Revenez en arrière, rechargez la page et renvoyez le formulaire."
 msgid "Go to the home page"
 msgstr "Aller à l'accueil"
 
-#: mead/templates/login.html
+#: mead/templates/admin/robots.html mead/templates/login.html
 msgid "Sign in"
 msgstr "Se connecter"
 
@@ -367,6 +403,10 @@ msgstr "Étiquettes"
 msgid "Messages"
 msgstr "Messages"
 
+#: mead/templates/admin/base.html mead/templates/admin/robots.html
+msgid "Robots"
+msgstr "Robots"
+
 #: mead/templates/admin/base.html mead/templates/admin/board.html
 #: mead/templates/partials/page_about.html
 msgid "The board"
@@ -406,12 +446,13 @@ msgstr "Fonction"
 msgid "Position"
 msgstr "Position"
 
-#: mead/templates/admin/board.html mead/templates/admin/terms.html
+#: mead/templates/admin/board.html mead/templates/admin/robots.html
+#: mead/templates/admin/terms.html
 msgid "Actions"
 msgstr "Actions"
 
 #: mead/templates/admin/board.html mead/templates/admin/messages.html
-#: mead/templates/admin/terms.html
+#: mead/templates/admin/robots.html mead/templates/admin/terms.html
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -569,6 +610,58 @@ msgstr "Supprimer ce message ? Cette action est définitive."
 msgid "No message yet. The messages of the contact form appear here."
 msgstr "Aucun message. Les messages du formulaire de contact apparaissent ici."
 
+#: mead/templates/admin/robots.html
+msgid "Blocked tries"
+msgstr "Essais bloqués"
+
+#: mead/templates/admin/robots.html
+msgid "Form"
+msgstr "Formulaire"
+
+#: mead/templates/admin/robots.html
+msgid "Reason"
+msgstr "Raison"
+
+#: mead/templates/admin/robots.html
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: mead/templates/admin/robots.html
+msgid "7 days"
+msgstr "7 jours"
+
+#: mead/templates/admin/robots.html
+msgid "30 days"
+msgstr "30 jours"
+
+#: mead/templates/admin/robots.html mead/templates/admin/settings.html
+msgid "Contact"
+msgstr "Contact"
+
+#: mead/templates/admin/robots.html
+msgid "No robot was blocked in the last 30 days."
+msgstr "Aucun robot bloqué ces 30 derniers jours."
+
+#: mead/templates/admin/robots.html
+msgid "The site only counts. It keeps no address and no text of a blocked message."
+msgstr "Le site compte seulement. Il ne garde ni l'adresse ni le texte d'un message bloqué."
+
+#: mead/templates/admin/robots.html
+msgid "Blocked words and domains"
+msgstr "Mots et domaines bloqués"
+
+#: mead/templates/admin/robots.html
+msgid "Word or email domain"
+msgstr "Mot ou domaine e-mail"
+
+#: mead/templates/admin/robots.html
+msgid "For example: casino, or spam.example"
+msgstr "Par exemple : casino, ou spam.example"
+
+#: mead/templates/admin/robots.html
+msgid "Block"
+msgstr "Bloquer"
+
 #: mead/templates/admin/publications/form.html
 #: mead/templates/admin/settings.html
 msgid "None"
@@ -597,10 +690,6 @@ msgstr "Second bouton"
 #: mead/templates/admin/settings.html
 msgid "A button appears when its page is online."
 msgstr "Un bouton apparaît quand sa page est en ligne."
-
-#: mead/templates/admin/settings.html
-msgid "Contact"
-msgstr "Contact"
 
 #: mead/templates/admin/settings.html
 msgid "Email address for membership requests"

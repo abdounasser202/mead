@@ -9,7 +9,12 @@ import pytest
 from PIL import Image
 
 from mead import create_app
-from mead.antispam import form_token, spam_error
+from mead.antispam import (
+    find_robot_sign,
+    form_token,
+    has_blocked_term,
+    is_suspicious_email,
+)
 from mead.models import ContactMessage, Publication, Settings, User, db, local_now
 from mead.publications import clean_html, next_number
 from mead.theme import color_errors
@@ -300,7 +305,7 @@ def test_staff_screens_open(app, sign_in):
     client = sign_in("admin")
     paths = (
         "", "/settings", "/theme", "/menu", "/board", "/board/new", "/users",
-        "/users/new", "/users/1", "/categories", "/tags", "/messages", "/account",
+        "/users/new", "/users/1", "/categories", "/tags", "/messages", "/robots", "/account",
         "/publications", "/publications?kind=event&waiting=1", "/publications/new/event",
         "/publications/new/document", f"/publications/{id}",
         f"/publications/{id}/edit", f"/publications/{id}/preview",
@@ -381,7 +386,7 @@ def message(app, seconds_ago=60, **fields):
 def test_contact_form(app, contact_page):
     visitor = app.test_client()
     visitor.post("/contact", data=message(app))
-    visitor.post("/contact", data=message(app, website="spam"))
+    visitor.post("/contact", data=message(app, extra_topic="spam"))
     bad = visitor.post("/contact", data=message(app, email="eve"))
     assert bad.status_code == 400 and "Bonjour" in bad.text
     with app.app_context():
@@ -395,6 +400,8 @@ def test_contact_form(app, contact_page):
         {"form_token": ""},
         {"form_token": "forged"},
         {"message": "http://a.ru https://b.ru www.c.ru"},
+        {"email": "eve@mailinator.com"},
+        {"email": "eve@no-such-domain.invalid"},
     ],
 )
 def test_a_robot_message_is_refused(app, contact_page, fields):
@@ -408,7 +415,8 @@ def test_the_contact_page_gives_a_valid_token(app, contact_page):
     page = app.test_client().get("/page/contact").text
     token = re.search(r'name="form_token" value="([^"]+)"', page)[1]
     with app.test_request_context(headers={"Accept-Language": "en"}):
-        assert "very fast" in spam_error(token, "Hello")
+        reason, _text = find_robot_sign(token, "Eve", "eve@example.org", "Hello")
+        assert reason == "too_fast"
 
 
 def test_one_visitor_cannot_flood_the_contact_form(app, contact_page):
@@ -417,8 +425,35 @@ def test_one_visitor_cannot_flood_the_contact_form(app, contact_page):
             "/contact", data=message(app), environ_base={"REMOTE_ADDR": address}
         )
 
-    assert [send("10.0.0.1").status_code for _ in range(6)] == [302] * 5 + [429]
+    assert [send("10.0.0.1").status_code for _ in range(4)] == [302] * 3 + [429]
     assert send("10.0.0.2").status_code == 302
+
+
+def test_the_login_trap_refuses_a_right_password(app):
+    visitor = app.test_client()
+    data = {"username": "admin", "password": "a long password", "extra_note": "x"}
+    assert visitor.post("/login", data=data).status_code == 200
+    assert visitor.get("/admin").status_code == 302
+
+
+def test_staff_blocks_words_and_reads_the_counts(app, contact_page, sign_in):
+    admin = sign_in("admin")
+    for text in ("Casino", "@spam.example"):
+        admin.post("/admin/robots", data={"text": text})
+    with app.app_context():
+        assert has_blocked_term("a@b.org", "Best CASINO here")
+        assert has_blocked_term("a@mail.spam.example", "Hello")
+        assert not has_blocked_term("a@notspam.example", "casinos")
+    visitor = app.test_client()
+    for _ in range(2):
+        visitor.post("/contact", data=message(app, message="casino"))
+    page = admin.get("/admin/robots?lang=en").text
+    assert "Blocked word or domain" in page and "<td>2</td>" in page
+
+
+def test_suspicious_emails():
+    assert is_suspicious_email("gab.r.ie.lle.alope.z@gmail.com")
+    assert not is_suspicious_email("anna.maria.von.muster@gmail.com")
 
 
 def test_wrong_passwords_are_limited(app, sign_in):
