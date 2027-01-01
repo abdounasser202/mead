@@ -62,7 +62,7 @@ Keep the identity and the data of an association outside this repository.
 Install a fixed version, and give the site its own data folder:
 
 ```
-pip install "mead @ https://github.com/abdounasser202/mead/archive/refs/tags/v1.1.0.tar.gz"
+pip install "mead @ https://github.com/abdounasser202/mead/archive/refs/tags/v1.1.1.tar.gz"
 ```
 
 ```python

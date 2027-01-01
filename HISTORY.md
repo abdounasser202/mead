@@ -20,3 +20,7 @@
 - Each publication downloads as a PDF with the logo and the DIN 5008 layout.
 - A document no longer needs an uploaded file.
 - The page of the documents is in the top menu of a new site.
+
+## 2027-01-01 (v1.1.1)
+
+- A long word or a line to fill in no longer makes a page wider than a phone.

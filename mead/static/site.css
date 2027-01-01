@@ -75,7 +75,10 @@ h1, h2, h3 { font-family: var(--heading, var(--sans)); }
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 
-.site-main { padding-block: var(--space-8) var(--space-16); }
+.site-main {
+  padding-block: var(--space-8) var(--space-16);
+  overflow-wrap: anywhere;
+}
 
 .site-footer {
   padding-block: var(--space-8);

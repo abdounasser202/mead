@@ -50,7 +50,8 @@ def clean_html(html):
 
 
 def plain_text(html):
-    return " ".join(unescape(re.sub(r"<[^>]+>", " ", html or "")).split())
+    """Return the words only, without the tags and the lines to fill in."""
+    return " ".join(unescape(re.sub(r"<[^>]+>|_{3,}", " ", html or "")).split())
 
 
 def is_web_address(url):
