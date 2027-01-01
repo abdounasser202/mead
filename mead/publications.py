@@ -253,13 +253,14 @@ def _check_review(publication, user, version):
 
 
 def next_number(day):
-    """Return the next number of a day, such as 20270101-01.
+    """Return the number of a publication: its date, then its rank in the month.
 
-    A numbered publication is never deleted, so the count never goes back.
+    The third publication of January 2027, on the 15th, gets 20270115-03. A
+    numbered publication is never deleted, so the count never goes back.
     """
-    prefix = day.strftime("%Y%m%d")
-    used = Publication.query.filter(Publication.number.startswith(f"{prefix}-")).count()
-    return f"{prefix}-{used + 1:02d}"
+    month = day.strftime("%Y%m")
+    used = Publication.query.filter(Publication.number.startswith(month)).count()
+    return f"{day:%Y%m%d}-{used + 1:02d}"
 
 
 def approve(publication, user, version):

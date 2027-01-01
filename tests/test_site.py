@@ -71,7 +71,7 @@ def test_nothing_is_public_before_approval(app, sign_in):
     assert f"Mitteilung {number}" in page
 
 
-def test_numbers_count_up_for_each_day_and_every_kind(app, sign_in):
+def test_numbers_count_up_for_each_month_and_every_kind(app, sign_in):
     writer, approver = sign_in("writer"), sign_in("approver")
     ids = [write(writer, kind) for kind in ("communique", "brief")]
     for id in ids:
@@ -79,8 +79,10 @@ def test_numbers_count_up_for_each_day_and_every_kind(app, sign_in):
     with app.app_context():
         numbers = [publication(app, id).number for id in ids]
         assert [number[-3:] for number in numbers] == ["-01", "-02"]
-        assert next_number(datetime(2027, 1, 1)).startswith("20270101-")
-        assert next_number(datetime(2031, 5, 9)) == "20310509-01"
+        publication(app, ids[0]).number = "20310501-01"
+        publication(app, ids[1]).number = "20310509-02"
+        assert next_number(datetime(2031, 5, 20)) == "20310520-03"
+        assert next_number(datetime(2031, 6, 1)) == "20310601-01"
 
 
 def test_nobody_approves_their_own_text(app, sign_in):

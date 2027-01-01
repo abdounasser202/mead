@@ -9,7 +9,8 @@ German. No tracking, no external request, one SQLite file.
   approves their own text. To write, to approve and to administer are three
   separate rights.
 - **Numbers**: each publication gets a number on the day of its approval, such
-  as `20270101-01`. The number never changes and is never used again.
+  as `20270115-03`: the date, then the rank in the month, for all types
+  together. The number never changes and is never used again.
 - **Languages**: the visitor sees the language of the browser. A publication
   needs its 3 languages before it can be approved.
 - **Configuration**: the theme, the logo, the fonts, the menu, the contact
